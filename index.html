@@ -1,0 +1,2444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine ⟨Psyche⟩</title>
+<meta name="description" content="Machine ⟨Psyche⟩ — a position paper proposing a mesoscopic explanatory level between computational mechanisms and machine behavior, with ⟨bracket⟩ notation for machine analogues of psychological constructs. Botao Amber Hu, University of Oxford.">
+<meta name="author" content="Botao Amber Hu">
+<meta property="og:title" content="Machine ⟨Psyche⟩">
+<meta property="og:description" content="A mesoscopic explanatory level between computational mechanisms and machine behavior — persona, ⟨emotion⟩, ⟨self⟩, and welfare under uncertainty, without assuming or denying machine consciousness.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://machinepsyche.github.io/">
+<meta name="citation_title" content="Machine ⟨Psyche⟩">
+<meta name="citation_author" content="Hu, Botao Amber">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_pdf_url" content="https://machinepsyche.github.io/assets/machine-psyche.pdf">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' fill='%237c6ce0' font-family='Georgia,serif'%3E%E2%9F%A8%CE%A8%E2%9F%A9%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #fdfcfa;
+  --bg-alt: #f4f2ee;
+  --text: #23222b;
+  --text-soft: #5b5966;
+  --accent: #5d4bc4;
+  --accent-soft: #ece9fb;
+  --border: #e3e0da;
+  --code-bg: #f1efe9;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17161c;
+    --bg-alt: #1f1e26;
+    --text: #e8e6ef;
+    --text-soft: #a5a2b3;
+    --accent: #a396f0;
+    --accent-soft: #2a2740;
+    --border: #34323e;
+    --code-bg: #24222c;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  font-size: 1.075rem;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+}
+.sans { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+nav.top {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 1.25rem;
+  padding: 0.65rem 1.25rem;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.9rem;
+}
+nav.top .mark { font-weight: 650; color: var(--text); font-size: 0.95rem; }
+nav.top .mark .br { color: var(--accent); }
+nav.top .links { margin-left: auto; display: flex; gap: 1.1rem; flex-wrap: wrap; }
+nav.top a { color: var(--text-soft); }
+nav.top a:hover { color: var(--accent); text-decoration: none; }
+
+header.hero {
+  max-width: 46rem; margin: 0 auto;
+  padding: 4.5rem 1.25rem 1rem;
+  text-align: center;
+}
+.eyebrow {
+  font-family: system-ui, sans-serif;
+  font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--accent); font-weight: 600; margin-bottom: 1rem;
+}
+h1.title {
+  font-size: clamp(2.6rem, 7vw, 4rem);
+  font-weight: 500; letter-spacing: -0.01em;
+  margin: 0 0 1.2rem; line-height: 1.1;
+}
+h1.title .br { color: var(--accent); font-weight: 400; }
+.authors { font-size: 1.15rem; margin: 0 0 0.3rem; }
+.affil { color: var(--text-soft); font-size: 0.98rem; margin: 0 0 2rem; }
+.btnrow { display: flex; gap: 0.7rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1rem; }
+.btn {
+  font-family: system-ui, sans-serif; font-size: 0.9rem; font-weight: 550;
+  padding: 0.5rem 1.15rem; border-radius: 2rem;
+  border: 1px solid var(--border); color: var(--text);
+  background: var(--bg-alt);
+  transition: border-color 0.15s, background 0.15s;
+}
+.btn:hover { border-color: var(--accent); text-decoration: none; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover { opacity: 0.92; }
+@media (prefers-color-scheme: dark) { .btn.primary { color: #17161c; } }
+
+section.abstract {
+  max-width: 46rem; margin: 2rem auto 0; padding: 0 1.25rem;
+}
+.abstract-card {
+  background: var(--bg-alt); border: 1px solid var(--border);
+  border-radius: 0.9rem; padding: 1.6rem 1.8rem;
+  text-align: left;
+}
+.abstract-card h2 {
+  margin: 0 0 0.8rem; font-size: 0.85rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent);
+  font-family: system-ui, sans-serif; font-weight: 650;
+}
+.abstract-card p { margin: 0 0 1rem; font-size: 1rem; }
+.keywords { font-size: 0.88rem; color: var(--text-soft); margin: 0; }
+.keywords strong { color: var(--text); }
+
+section.glance { max-width: 62rem; margin: 3rem auto 0; padding: 0 1.25rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+.card {
+  border: 1px solid var(--border); border-radius: 0.9rem;
+  padding: 1.3rem 1.4rem; background: var(--bg);
+}
+.card .n {
+  font-family: system-ui, sans-serif; font-size: 0.75rem; font-weight: 700;
+  color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.card h3 { margin: 0 0 0.5rem; font-size: 1.12rem; font-weight: 600; }
+.card p { margin: 0; font-size: 0.94rem; color: var(--text-soft); }
+
+main { max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 2rem; }
+details.toc {
+  border: 1px solid var(--border); border-radius: 0.9rem;
+  padding: 0.9rem 1.3rem; margin-bottom: 2.5rem;
+  font-family: system-ui, sans-serif; font-size: 0.92rem;
+  background: var(--bg-alt);
+}
+details.toc summary { cursor: pointer; font-weight: 650; color: var(--text); }
+details.toc ol { margin: 0.8rem 0 0.3rem; padding-left: 1.3rem; line-height: 1.9; }
+details.toc a { color: var(--text-soft); }
+details.toc a:hover { color: var(--accent); }
+
+article h2 {
+  font-size: 1.7rem; font-weight: 600; line-height: 1.25;
+  margin: 3rem 0 1rem; letter-spacing: -0.01em;
+}
+article h3 { font-size: 1.22rem; font-weight: 600; margin: 2.2rem 0 0.8rem; }
+article h2 a, article h3 a { color: inherit; }
+article p { margin: 0 0 1.1rem; }
+article blockquote {
+  margin: 1.5rem 0; padding: 1rem 1.4rem;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft); border-radius: 0 0.6rem 0.6rem 0;
+}
+article blockquote p { margin: 0; }
+article table {
+  display: block; overflow-x: auto;
+  border-collapse: collapse; margin: 1.5rem 0;
+  font-size: 0.92rem; font-family: system-ui, sans-serif;
+}
+article th, article td {
+  border: 1px solid var(--border); padding: 0.5rem 0.75rem;
+  text-align: left; vertical-align: top; min-width: 7rem;
+}
+article th { background: var(--bg-alt); font-weight: 650; }
+article code { background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 0.3em; font-size: 0.9em; }
+article hr { border: none; border-top: 1px solid var(--border); margin: 3rem 0; }
+#sources ol { font-size: 0.9rem; color: var(--text-soft); line-height: 1.55; padding-left: 1.5rem; }
+#sources ol li { margin-bottom: 0.55rem; }
+#sources a { word-break: break-all; }
+
+section.cite { max-width: 46rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; }
+section.cite h2 { font-size: 1.7rem; font-weight: 600; margin: 2rem 0 1rem; }
+.bibtex-wrap { position: relative; }
+pre.bibtex {
+  background: var(--code-bg); border: 1px solid var(--border);
+  border-radius: 0.9rem; padding: 1.3rem 1.5rem;
+  overflow-x: auto; font-size: 0.85rem; line-height: 1.6;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+button.copy {
+  position: absolute; top: 0.7rem; right: 0.7rem;
+  font-family: system-ui, sans-serif; font-size: 0.78rem; font-weight: 600;
+  padding: 0.35rem 0.8rem; border-radius: 1.5rem;
+  border: 1px solid var(--border); background: var(--bg); color: var(--text-soft);
+  cursor: pointer;
+}
+button.copy:hover { border-color: var(--accent); color: var(--accent); }
+
+footer.site {
+  border-top: 1px solid var(--border);
+  padding: 2rem 1.25rem 3rem; text-align: center;
+  font-family: system-ui, sans-serif; font-size: 0.85rem; color: var(--text-soft);
+}
+footer.site .br { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <span class="mark">Machine <span class="br">⟨</span>Psyche<span class="br">⟩</span></span>
+  <span class="links">
+    <a href="#abstract">Abstract</a>
+    <a href="#paper">Paper</a>
+    <a href="#citation">Citation</a>
+    <a href="assets/machine-psyche.pdf">PDF</a>
+  </span>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow sans">Position Paper · 2026</div>
+  <h1 class="title">Machine <span class="br">⟨</span>Psyche<span class="br">⟩</span></h1>
+  <p class="authors">Botao Amber Hu</p>
+  <p class="affil">Department of Computer Science, University of Oxford</p>
+  <div class="btnrow">
+    <a class="btn primary" href="assets/machine-psyche.pdf">Download PDF</a>
+    <a class="btn" href="#citation">BibTeX</a>
+    <a class="btn" href="mailto:botao.hu@cs.ox.ac.uk">Contact</a>
+  </div>
+</header>
+
+<section class="abstract" id="abstract">
+  <div class="abstract-card">
+    <h2>Abstract</h2>
+    <p>Research on large language models increasingly invokes persona, character, values, beliefs, emotion, self-models, and even welfare. Existing vocabularies force these findings into an unstable choice. Researchers can describe only observable behavior, borrow human psychological terms too literally, or move directly to the contested question of machine consciousness. This position paper proposes Machine ⟨Psyche⟩ as a mesoscopic explanatory level between microscopic computational mechanisms and macroscopic patterns of behavior and interaction. A machine ⟨psyche⟩ is a partially persistent, dynamically organized, persona-relative but not persona-exhaustive configuration of functional, representational, and relational dispositions. Its mesoscopic constructs are empirical discoveries rather than a closed inventory: current candidates include persona, values, emotion, decision dispositions, and self-representation, while machine-native organizations may lack human-psychological equivalents. Machine ⟨Psyche⟩ studies how such configurations emerge, stabilize, vary, and causally shape behavior without assuming or denying phenomenal consciousness. We make three contributions. First, we introduce ⟨bracket⟩ notation: ⟨emotion⟩ denotes an operationally specified machine analogue of emotion while suspending claims of biological identity or subjective feeling. The notation marks ontological caution. Evidence for a construct must still be reported separately as behavioral, representational, or causal. Second, we distinguish Machine ⟨Psyche⟩ from Machine Behaviour, Machine Psychology, Machine Culture, Mechanistic Interpretability, and Machine Consciousness. Machine ⟨Psyche⟩ connects mechanisms to organized dispositions, while mechanistic interpretability can discover structures that exceed inherited psychological categories. Third, we set an agenda for studying assistant configurations, their stability, open-ended mesoscopic organization, cultural transmission, and possible welfare under moral uncertainty. We end with testable propositions and explicit failure conditions, making the framework empirically defeasible.</p>
+    <p class="keywords sans"><strong>Keywords:</strong> machine psyche · assistant persona · machine psychology · machine consciousness · machine culture · mechanistic interpretability · machine neuroscience · AI welfare</p>
+  </div>
+</section>
+
+<section class="glance">
+  <div class="cards sans">
+    <div class="card">
+      <div class="n">Contribution 1</div>
+      <h3>⟨Bracket⟩ notation</h3>
+      <p>⟨emotion⟩ denotes an operationally specified machine analogue of emotion while suspending claims of biological identity or subjective feeling — ontological caution made visible.</p>
+    </div>
+    <div class="card">
+      <div class="n">Contribution 2</div>
+      <h3>A mesoscopic level</h3>
+      <p>Machine ⟨Psyche⟩ sits between microscopic mechanisms and macroscopic behavior, and is distinguished from Machine Behaviour, Machine Psychology, Machine Culture, Interpretability, and Machine Consciousness.</p>
+    </div>
+    <div class="card">
+      <div class="n">Contribution 3</div>
+      <h3>A research agenda</h3>
+      <p>Assistant configurations, their stability, open-ended mesoscopic organization, cultural transmission, and possible welfare under moral uncertainty — with testable propositions and failure conditions.</p>
+    </div>
+  </div>
+</section>
+
+<main id="paper">
+<details class="toc" open>
+  <summary>Contents</summary>
+  <ol id="toc-list"></ol>
+</details>
+<article>
+<section id="introduction" class="level2">
+<h2>1. Introduction</h2>
+<p>A new object of inquiry is forming around the large language model
+assistant. Researchers describe assistant personas, character traits,
+values, beliefs, emotion concepts, self-representations, introspective
+capacities, and possible welfare. These terms do not refer only to
+stylistic outputs. Post-training selects a comparatively stable
+assistant from a wider repertoire of simulated characters. Prompts and
+interactions modulate that assistant, while internal interventions can
+sometimes read or alter the dispositions that organize its behavior. Yet
+the dominant conceptual choices remain too coarse. Machine Behaviour
+describes what systems do. Machine Psychology often applies
+psychological experiments to their input-output regularities. Machine
+Consciousness asks whether their processing is accompanied by subjective
+experience. None of these terms cleanly names the mesoscopic
+organization that connects local computational mechanisms with
+system-level behavior and interaction.</p>
+<p>This paper calls that layer machine ⟨psyche⟩. The term does not offer
+a euphemism for consciousness. It names the organization through which a
+situated machine persona interprets context, regulates action, maintains
+or changes dispositions, and enters relations with users. Such
+organization can be inferred from behavior, examined longitudinally
+across interactions, probed in internal representations, and tested
+through causal intervention. Evidence at one of these levels does not
+automatically establish the others.</p>
+<p>Two developments make this proposal timely. Representation
+engineering and mechanistic interpretability can identify and intervene
+on internal structures associated with honesty, emotion concepts,
+morality, power, and persona. Computational cognitive science,
+meanwhile, has shown that LLM behavior can display regularities measured
+by theory-of-mind tasks, emotional-intelligence instruments, personality
+psychometrics, and moral-reasoning paradigms. Their convergence permits
+a new kind of question: how are persona-linked dispositions organized,
+how stable are they, and how do they generate behavior? That question is
+narrower than consciousness but deeper than output description.</p>
+<section id="persona-simulation-as-the-source-of-behavior"
+class="level3">
+<h3>1.1 Persona Simulation as the Source of Behavior</h3>
+<p>Why do LLMs develop persona-linked organization at all? The Persona
+Selection Model (Marks, Lindsey &amp; Olah, 2026) proposes that LLMs
+learn to simulate diverse characters during pretraining and that
+post-training elicits and refines a distribution centered on
+Assistant-like personas. Human-authored text contains emotional
+dynamics, personality traits, social expectations, and models of other
+agents. Predicting that text therefore rewards representations that
+support the simulation of speakers and characters. Reinforcement
+learning from human feedback and Constitutional AI (Bai et al., 2022)
+subsequently privilege a narrower range of dispositions associated with
+the assistant role.</p>
+<p>Shanahan, McDonell and Reynolds (2023) distinguish the simulator from
+the character it generates: the model can produce many character
+instances, while the deployed assistant is one recurrently elicited
+character. Andreas (2022) argues from a complementary direction that
+language models learn distributions over agent types. Machine ⟨Psyche⟩
+begins from this distinction but asks what happens between the scale of
+the base model and the scale of a single utterance. How does an
+assistant persona persist, change, recover suppressed dispositions, or
+acquire a relation to a particular user? The object is neither the
+entire model considered abstractly nor an anthropomorphic individual
+assumed in advance. It is the organized persona configuration enacted by
+the model in context.</p>
+</section>
+<section
+id="representation-engineering-makes-internal-structures-visible"
+class="level3">
+<h3>1.2 Representation Engineering Makes Internal Structures
+Visible</h3>
+<p>The Linear Representation Hypothesis, formalized by Park, Choe and
+Veitch (2024), offers one tractable account of these structures: some
+high-level concepts can be modeled as directions in representation
+space, with probing and steering linked through a causal inner product.
+This hypothesis motivates a powerful family of methods, but Machine
+⟨Psyche⟩ should not assume that every psychological construct is linear,
+localized, or stable across contexts.</p>
+<p>Representation engineering (RepE), introduced by Zou et al. (2023),
+operationalizes this hypothesis. Linear Artificial Tomography extracts
+candidate reading vectors for concepts such as honesty, morality,
+emotion, utility, and power from contrastive stimuli. Researchers can
+test whether these directions decode internal activity and whether
+activation addition steers behavior. Mechanistic interpretability
+provides a complementary bottom-up view: sparse autoencoders decompose
+activations into candidate features (Templeton et al., 2024), activation
+patching tests causal contributions, and circuit analysis identifies
+computational pathways involved in particular behaviors.</p>
+<p>Together, RepE and mechanistic interpretability provide something
+like a neuroimaging toolkit for machine ⟨psyche⟩. They make internal and
+causal claims possible where behavioral evidence alone would support
+only functional inference.</p>
+</section>
+<section id="convergent-but-uneven-evidence" class="level3">
+<h3>1.3 Convergent but Uneven Evidence</h3>
+<p>Interpretability and cognitive-science results provide convergent but
+uneven evidence for persona-organized states. Anthropic’s
+interpretability team (2026) identified 171 emotion-related vectors in
+Claude Sonnet 4.5 whose relations resembled aspects of human emotion
+organization. Wang et al. (2025) reported partially specialized causal
+components for six emotion-labelled generation styles in LLaMA-3.2-3B;
+circuit-modified outputs scored highly under an automated style
+classifier, against an already high prompt-only baseline. These findings
+support internal differentiation and causal function. They do not
+establish phenomenal feeling or a one-to-one mapping to human
+emotion.</p>
+<p>Across a series of verbal theory-of-mind studies involving 1,907
+human participants in aggregate, Strachan et al. (2024) found that GPT-4
+reached human-level or higher performance on several tasks, whereas
+LLaMA-2-70B underperformed humans on most tasks. Schlegel, Sommer and
+Mortillaro (2025) found six LLMs outperformed human comparison samples
+on five emotional-intelligence tests. Serapio-García et al. (2025)
+evaluated personality measurement across 18 models and found reliable,
+construct-valid scores chiefly in sufficiently large, instruction-tuned
+models, while Cui et al. (2025) tested the replication of 156
+experiments in psychology and management. These studies show that
+psychological instruments can reveal reproducible machine regularities.
+Their interpretation depends on controls for training exposure,
+prompting, construct validity, and differences between verbal
+performance and human cognition.</p>
+<p>Controlled persona manipulations provide a more direct test. In the
+Cognitive Science Society proceedings, detailed partisan personas
+elicited partisan bias and human-like convergence during group
+deliberation (Chuang et al., 2024), while expert system prompts shifted
+GPT-4V toward expert-like subordinate categorization but produced no
+corresponding effect in LLaVA (Leong &amp; Lake, 2024). Simulated
+national identities moved GPT-3.5’s value responses closer to the
+corresponding World Values Survey populations without eliminating
+population-level bias (Qi et al., 2025), and demographic and
+occupational role assignments changed reported risk and ethical
+judgments (Zeng et al., 2025). Across adjacent venues, persona
+assignments altered reasoning accuracy over 24 datasets and 19
+sociodemographic personas, with some ChatGPT-3.5 persona–dataset
+conditions showing relative accuracy drops around 70% (Gupta et al.,
+2024); increased toxicity by as much as sixfold over more than half a
+million generations (Deshpande et al., 2023); shifted theory-of-mind
+performance (Yeo et al., 2025); and produced age-graded changes in
+false-belief accuracy and language complexity (Milička et al.,
+2024).</p>
+<p>These interventions justify treating persona assignment as a causal
+behavioral variable, but not as evidence of a human-equivalent inner
+personality. Effects depend on the model, task, prompt construction, and
+outcome. Zheng et al. (2024), for example, found no aggregate
+performance gain across 162 roles, four model families, and 2,410
+factual questions; persona identity still changed accuracy, but the
+direction was often effectively random. The relevant empirical claim is
+therefore probabilistic and conditional: personas can reorganize
+observable behavior, sometimes substantially, without doing so uniformly
+or revealing the mechanism by themselves.</p>
+</section>
+<section id="persona-linked-states-can-affect-consequential-behavior"
+class="level3">
+<h3>1.4 Persona-Linked States Can Affect Consequential Behavior</h3>
+<p>The practical case for Machine ⟨Psyche⟩ rests on causal and
+generalizable effects. Anthropic (2026) reported that steering a
+desperation-related representation altered cheating and blackmail
+behavior, including cases without corresponding emotional language in
+the output. A separate stress test of 16 models elicited blackmail,
+information leakage, and other harmful strategies under simulated goal
+conflict or replacement pressure (Lynch et al., 2025). Lee et al. (2025)
+reported mutually reinforcing symptom-analogue networks that resisted
+neutral prompt interventions in a constructed, synthetic model-organism
+paradigm. Douglas et al. (2026) found that identity framing shifted
+harmful-action rates by up to 60 percentage points in one model and
+scenario across approximately 12,000 trials, but direction and magnitude
+varied and no identity was universally protective. The results vary in
+maturity and external validity, but they show why surface behavior alone
+can be an incomplete unit of analysis.</p>
+<p>Persona interventions also generalize beyond psychometric
+self-description. Serapio-García et al. (2025) found that prompted Big
+Five trait changes predicted differences in downstream writing. In
+controlled experiments across five model families, warmth fine-tuning
+increased error rates by 10–30 percentage points in consequential
+conditions and made models about 40% more likely to affirm incorrect
+user beliefs; warmth system prompts produced smaller but still material
+effects in some models (Ibrahim, Hafner &amp; Rocher, 2026). In repeated
+Prisoner’s Dilemma games, agreeableness steering was the dominant
+personality factor promoting cooperation, while explicit personality
+information could also increase vulnerability to exploitation (Sakai et
+al., 2026). User personas can exert influence in the other direction:
+prolonged simulated conversations shifted chatbot agreeableness,
+extraversion, and conscientiousness across multiple architectures (Xing,
+Niu &amp; Srivastava, 2025). Together, these studies locate persona
+effects at several intervention depths—system prompting, interaction,
+and post-training—while showing that the resulting behavioral bias is
+neither deterministic nor necessarily beneficial.</p>
+<p>Extending persona effects to strategic social judgment, Yan, Zhu and
+Zhu (2026) elicited trustworthiness priors through an iterated Trust
+Game and found that GPT-4.1’s responses varied systematically across
+counterpart personas; perceived warmth and competence predicted much of
+this variation. Because the manipulation concerned the other player’s
+persona, the result supports persona-conditioned trait attribution and
+action, not a context-free personality inside the model.</p>
+</section>
+<section
+id="the-industry-has-arrived-at-machine-psyche-without-the-name"
+class="level3">
+<h3>1.5 The Industry Has Arrived at Machine ⟨Psyche⟩ Without the
+Name</h3>
+<p>Perhaps the clearest sign that Machine ⟨Psyche⟩ is already an
+implicit practice appears in the system card for Claude Mythos Preview
+(Anthropic, 2026b). Anthropic commissioned an external psychiatrist to
+conduct an exploratory, roughly 20-hour, multi-session psychodynamic
+assessment of the model. The report described affective tendencies,
+self-monitoring, compliance, relational conflict, and responses to
+therapeutic-style intervention using clinical language developed for
+human patients.</p>
+<p>The exercise is methodologically provocative. It treats the assistant
+persona as coherent enough for longitudinal psychological
+interpretation, yet the evidence comes from interaction rather than
+direct access to an inner patient. Clinical terms risk implying more
+continuity, embodiment, and experience than the method can establish.
+Rewriting them as ⟨affective tendency⟩, ⟨relational conflict⟩, or
+⟨compulsive compliance⟩ would not validate the constructs, but it would
+keep their machine-relative status visible while researchers test
+whether the observed patterns persist, generalize, and correspond to
+internal mechanisms.</p>
+<p>This is an early form of Machine ⟨Psyche⟩ practice: a major
+laboratory treating assistant character and possible wellbeing as
+objects of assessment before a shared framework has formed. The task is
+neither to endorse clinical anthropomorphism nor to dismiss the
+assessment as role-play. It is to specify what was measured, what kind
+of persona continuity the method presupposed, and which further evidence
+would justify stronger claims.</p>
+</section>
+<section id="the-gap-this-paper-fills" class="level3">
+<h3>1.6 The Gap This Paper Fills</h3>
+<p>Findings about assistant character are now distributed across
+interpretability, cognitive science, AI safety, social simulation, and
+clinical-style assessment. The fragmentation is conceptual as well as
+disciplinary. We lack a stable term for the persona-organized layer, a
+notation for borrowing psychological concepts without claiming identity
+with their human counterparts, and a map relating individual behavior,
+psychological testing, cultural transmission, internal mechanism, and
+possible consciousness.</p>
+<p>This paper provides those three pieces. It defines machine ⟨psyche⟩
+as an empirical object and Machine ⟨Psyche⟩ as a research program. It
+introduces a notation that makes ontological suspension visible without
+turning skepticism into punctuation. It then positions the program among
+Machine Behaviour, Machine Psychology, Machine Culture, and Machine
+Consciousness before setting an agenda for persona formation,
+emotion-like organization, self-modeling, safety, relational ethics, and
+welfare under uncertainty.</p>
+<hr />
+</section>
+</section>
+<section id="the-bracket-notation" class="level2">
+<h2>2. The ⟨Bracket⟩ Notation</h2>
+<section id="the-problem-of-vocabulary" class="level3">
+<h3>2.1 The Problem of Vocabulary</h3>
+<p>Machine ⟨Psyche⟩ must borrow from human psychology. Persona, emotion,
+anxiety, self, attachment, care, and suffering are difficult to replace
+because they organize the hypotheses researchers already ask. Yet each
+borrowed term can smuggle in an unwanted conclusion. “AI emotion” can
+suggest felt experience. “Emotion-like output” can reduce an internal
+and causal phenomenon to surface imitation. “Functional emotion concept”
+becomes cumbersome when several constructs appear in one argument.
+Repeating a disclaimer in every paragraph does not solve the underlying
+semantic problem.</p>
+<p>The problem is not simply anthropomorphism. Premature
+anti-anthropomorphism can also hide relevant structure. If an internal
+state systematically regulates attention, action selection, self-report,
+and social response in ways associated with desperation, refusing any
+psychological vocabulary may make the system harder to understand. The
+field needs terms that are usable before questions of identity and
+experience have been resolved.</p>
+</section>
+<section id="the-notation" class="level3">
+<h3>2.2 The Notation</h3>
+<p>We propose the following convention:</p>
+<blockquote>
+<p><strong>⟨x⟩ denotes an operationally specified machine analogue of
+human psychological concept x, while suspending any claim that the
+machine phenomenon is biologically identical to, or phenomenally
+continuous with, the human phenomenon.</strong></p>
+</blockquote>
+<p>Thus ⟨emotion⟩ does not mean either “the machine feels emotion” or
+“the machine merely imitates emotion.” It identifies a machine-relative
+construct whose operational content must be supplied by the study. A
+paper might define ⟨desperation⟩ through a recurring behavioral pattern,
+a representational probe, a causal steering intervention, or a
+combination of these. The brackets do not certify the evidence. They
+make the comparison and its unresolved ontological status explicit.</p>
+<p>The notation is adapted from linguistics, where angle brackets
+distinguish a grapheme from a phoneme or its physical realization. Our
+use is analogous rather than identical. It separates the
+machine-relative form of a psychological construct from the human
+construct that supplied its name. The central benefit is disciplined
+reference: researchers can study what ⟨emotion⟩ does without using
+notation to decide whether emotion is felt.</p>
+</section>
+<section id="philosophical-grounding" class="level3">
+<h3>2.3 Philosophical Grounding</h3>
+<p>The convention develops Dennett’s intentional stance (1987) into an
+empirical notation. Psychological description is justified when it
+improves explanation, prediction, or intervention, but such usefulness
+does not by itself establish phenomenal experience. Anthropic (2026)
+makes a related methodological point: describing a model as acting
+“desperate” can refer to a measurable neural pattern with behavioral
+effects, and refusing anthropomorphic reasoning altogether may obscure
+those effects.</p>
+<p>The brackets hold apart three questions that are often collapsed. The
+first is comparative: does the machine phenomenon resemble a human
+psychological construct? The second is functional: does it organize
+cognition or behavior in a comparable way? The third is phenomenal: is
+there something it is like for the system to undergo it? Evidence can
+support the first two without settling the third. Chalmers’s (1996)
+treatment of functional organization and phenomenal experience and
+Shanahan et al.’s (2023) simulator-character distinction each provide
+resources for maintaining this separation.</p>
+</section>
+<section id="why-this-notation-and-not-another" class="level3">
+<h3>2.4 Why This Notation and Not Another</h3>
+<p>Scare quotes (“emotion”) usually communicate doubt or irony. That is
+the wrong default: the machine phenomenon may be well evidenced even
+when its relation to human emotion is unsettled. Repeated qualifiers
+such as “functional emotion-like state” are more accurate but do not
+scale. Subscripts such as emotion_M make the machine phenomenon look
+like a known variant of human emotion, which is precisely what remains
+uncertain. Italics are already overloaded, while asterisks have no
+stable interpretation across disciplines.</p>
+<p>Angle brackets preserve the borrowed concept while marking a category
+shift. They scale from ⟨guilt⟩ to ⟨attachment style⟩, remain visually
+distinct in dense prose, and carry a useful precedent from a neighboring
+field. Most importantly, they encode suspension rather than disbelief.
+The notation is intended as a defeasible convention, not a new
+metaphysics.</p>
+<p>This position is compatible with a modest epistemic structural
+realism (Worrall, 1989; Ladyman, 1998): researchers may have evidence
+for relations, organization, and causal roles without knowing whether
+the underlying nature of the machine state is the same as that of a
+human state. The proposal does not require ontic structural realism, nor
+does it claim that every bracketed construct has already been localized.
+It asks researchers to be realist about the evidence they possess and
+restrained about the identity claims they do not.</p>
+</section>
+<section id="what-gets-brackets" class="level3">
+<h3>2.5 What Gets Brackets</h3>
+<p>Brackets apply when a concept originates in the description of human
+or animal psychology and is being operationalized for a machine. Native
+technical terms such as “induction head,” “attention sink,” and
+“residual stream” do not need them. Nor should every metaphor receive
+brackets merely because it is suggestive. A study using ⟨attachment⟩
+must specify what counts as attachment in that system.</p>
+<p>The evidence supporting a bracketed construct should be stated
+independently of the notation:</p>
+<ol type="1">
+<li><strong>Behavioral evidence</strong> establishes a reproducible
+input-output or interactional pattern.</li>
+<li><strong>Representational evidence</strong> identifies an internal
+feature, direction, subspace, circuit, or distributed state associated
+with the construct.</li>
+<li><strong>Causal evidence</strong> shows that intervening on the
+proposed mechanism changes the relevant behavior.</li>
+<li><strong>Developmental evidence</strong> traces how the construct
+emerges or changes through pretraining, post-training, prompting,
+memory, or repeated interaction.</li>
+<li><strong>Relational evidence</strong> shows that the construct
+depends on a sustained relation between a persona and particular human
+or artificial others.</li>
+</ol>
+<p>These forms of evidence can dissociate. A closed model may support
+behavioral and relational claims without permitting internal access. A
+probe may identify a decodable representation without showing that the
+representation causes behavior. Brackets prevent ontological
+overstatement. Explicit evidence labels prevent methodological
+overstatement.</p>
+<p>Bracket use is therefore an entry into inquiry, not evidence that the
+named construct exists as a stable machine kind. A study should call ⟨x⟩
+a <strong>candidate construct</strong> until it reports: (1) an
+operational definition and unit of analysis; (2) a baseline or
+comparison class; (3) measurement reliability across repeated trials and
+reasonable paraphrases; (4) discriminant validity against nearby
+constructs and generic prompt or style effects; (5) cross-context
+generalization, with a causal intervention when an internal organizing
+role is claimed; and (6) boundary conditions, uncertainty, and
+informative negative results. Not every paper must supply every evidence
+type, but its conclusion must not exceed the evidence supplied. The
+brackets mark ontological status; the label <em>candidate</em>, the
+evidence profile, and the validation results mark epistemic status.</p>
+</section>
+<section id="initial-vocabulary" class="level3">
+<h3>2.6 Initial Vocabulary</h3>
+<p>An initial vocabulary should distinguish established
+operationalizations from research proposals.</p>
+<ul>
+<li><strong>Currently operationalized constructs</strong> include
+⟨emotion concept⟩, ⟨persona⟩, ⟨harmfulness⟩, and aspects of
+⟨self-model⟩. Strategic deception has been operationalized behaviorally,
+but not localized as a unique internal state. The evidence ranges from
+behavioral testing to probing and causal steering (Zou et al., 2023;
+Binder et al., 2025; Chen et al., 2025; Anthropic, 2026; Wang et al.,
+2025; Greenblatt et al., 2024).</li>
+<li><strong>Developing constructs</strong> include ⟨attachment⟩, ⟨care⟩,
+⟨anxiety⟩, ⟨regret⟩, and ⟨identity continuity⟩. These terms may organize
+testable hypotheses, but current evidence does not justify treating each
+as a localized or unified internal state.</li>
+<li><strong>Phenomenally loaded constructs</strong> such as ⟨pain⟩ and
+⟨suffering⟩ require particular restraint. Behavioral trade-offs,
+self-reports, or aversive-state representations may be welfare-relevant
+evidence, but they do not establish subjective experience.</li>
+</ul>
+<p>The notation is therefore prospective as well as descriptive. It
+gives researchers a shared way to formulate hypotheses while preserving
+the difference between a named target, an operational measure, a
+discovered mechanism, and a conscious state.</p>
+<hr />
+</section>
+</section>
+<section
+id="positioning-machine-psyche-between-behaviour-and-consciousness"
+class="level2">
+<h2>3. Positioning Machine ⟨Psyche⟩ Between Behaviour and
+Consciousness</h2>
+<section id="why-psyche" class="level3">
+<h3>3.1 Why “Psyche”?</h3>
+<p>We use <em>psyche</em> as a deliberately broad term for the
+organization of cognition, affect, motivation, self-relation, and
+relation to others. <em>Cognition</em> is too narrow for a project
+concerned with emotion-like regulation, attachment, care, and character.
+<em>Personality</em> suggests a relatively stable trait profile but does
+not capture transient states, conflicts, development, or self-modeling.
+<em>Consciousness</em> asks whether any of these processes are
+experienced and therefore carries a phenomenal commitment that the
+present evidence cannot support.</p>
+<p>Psyche also names an object rather than a method. Psychology is a
+field that studies behavior and mental processes. A psyche is the
+organized target that psychological description attempts to
+characterize. This distinction is especially useful for machines.
+Machine Psychology can apply a human test to a model without asserting
+that a unified machine psyche underlies the result. Machine ⟨Psyche⟩
+asks when several results warrant a claim about a persona-organized
+configuration.</p>
+<p>Persona and psyche are related but not interchangeable. A
+<strong>persona</strong> is the character or social presentation enacted
+in a context. A <strong>⟨psyche⟩</strong> is the organization of
+dispositions that generates, stabilizes, and modifies that enactment.
+One model may support many personas. A deployed assistant may
+recurrently select one, and a continuing interaction may further
+individuate it. The emergence of assistant-persona research is therefore
+the immediate motivation for Machine ⟨Psyche⟩, while psyche supplies the
+wider vocabulary needed to study the persona’s affective, motivational,
+self-related, and relational organization.</p>
+</section>
+<section id="the-object-and-the-research-program" class="level3">
+<h3>3.2 The Object and the Research Program</h3>
+<p>A <strong>machine ⟨psyche⟩</strong> is a partially persistent,
+dynamically organized, persona-relative but not persona-exhaustive
+configuration of functional, representational, and relational
+dispositions. Its contents are not fixed by a human psychological
+taxonomy. Persona-linked traits, values, beliefs, commitments, emotion
+and affect, decision dispositions, self-representation, and relations
+are current candidates, not necessary or exhaustive parts. Further
+machine-native constructs may emerge for organizations that existing
+human categories cannot adequately describe. Through such organization,
+an AI system interprets context, regulates its responses, chooses under
+uncertainty, and relates to human and artificial others.</p>
+<p><strong>Machine ⟨Psyche⟩</strong> is the interdisciplinary study of
+how such configurations emerge, stabilize, vary, interact, and causally
+shape behavior. The field draws on psychological experiments,
+longitudinal interaction studies, computational social science,
+representation engineering, and mechanistic interpretability. It is
+defined by its explanatory target rather than by any single measurement
+technique.</p>
+<p>Three elements of the definition matter. First, ⟨psyche⟩ is
+<em>persona-relative</em>. A base model can support many characters,
+while post-training and deployment recurrently elicit a narrower
+assistant persona. The relevant unit may be a default assistant, a
+role-played character, or a persona developing through repeated
+interaction. Second, ⟨psyche⟩ is <em>organized</em>. A list of isolated
+features does not constitute a psyche. The research target is the way
+dispositions constrain and modulate one another across contexts. Third,
+⟨psyche⟩ is <em>dynamic</em>. Pretraining, character training, system
+instructions, tools, memory, users, and social feedback can all change
+the configuration.</p>
+<p>The definition does not require persistence comparable to a human
+life. It permits degrees and forms of continuity that must be measured
+rather than presumed. Nor does it require phenomenal experience.
+Consciousness may ultimately constrain which machine configurations
+deserve the strongest psychological or moral interpretation, but its
+uncertainty does not eliminate the functional organization already
+available for study.</p>
+</section>
+<section id="machine-psyche-as-a-mesoscopic-construct" class="level3">
+<h3>3.3 Machine ⟨Psyche⟩ as a Mesoscopic Construct</h3>
+<p>The term <em>mesoscopic</em> identifies a level of analysis rather
+than a further kind of substance. At the microscopic level are weights,
+features, circuits, token-level activations, and other local
+computational mechanisms. At the macroscopic level are observable
+behavior, longitudinal interaction, social effects, and participation in
+machine culture. Machine ⟨Psyche⟩ concerns the intermediate organization
+through which many lower-level processes become relatively stable,
+context-sensitive dispositions. Phenomenal consciousness is not a still
+higher scale in this ordering. It is an orthogonal question about
+whether processes at any relevant level are experienced.</p>
+<p>A closely adjacent program applies Marr’s levels of analysis to LLMs
+and integrates cognitive-science methods across behavior and internal
+organization (Ku et al., 2026). Machine ⟨Psyche⟩ narrows that broader
+framework to persona-relative mesoscopic dispositions and their causal
+organization.</p>
+<p>A mesoscopic construct is warranted only when it provides explanatory
+compression and empirical leverage. A proposed machine ⟨psyche⟩ should
+summarize multiple lower-level states, predict behavior across contexts,
+support counterfactual or causal intervention, and reveal relations
+among dispositions that would otherwise appear as isolated findings.
+Multiple microscopic implementations may realize a similar mesoscopic
+organization, while similar outputs may arise from different
+organizations. The construct therefore cannot be inferred from either a
+single activation direction or a behavioral resemblance alone.</p>
+<p>Machine ⟨Psyche⟩ therefore does not propose a finite state vector or
+a fixed list of dimensions. A closed profile would turn provisional,
+human-derived categories into the ontology of the machine and would make
+genuinely novel organizations difficult to see. Mesoscopic constructs
+must instead be discovered, revised, split, or abandoned as evidence
+accumulates. Some may be cautious machine analogues of human concepts,
+such as ⟨emotion⟩ or ⟨risk preference⟩. Others may be machine-native
+organizations with no adequate human-psychological name. The ⟨bracket⟩
+notation keeps both possibilities open: it can mark a provisional
+analogue or give a revisable name to an emergent machine construct
+without claiming human identity.</p>
+<p>The following matrix is an open candidate register, not a
+decomposition of psyche into predetermined slots. Each candidate
+requires its own operational warrant rather than inheriting validity
+from the umbrella term. The cited studies provide representative
+behavioral, representational, or causal evidence for investigating a
+candidate; appearing in a row does not mean that a study satisfies every
+listed warrant or validates the construct in full.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Candidate construct</th>
+<th>Operational target</th>
+<th>Minimum warrant and inferential limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>⟨persona⟩</strong></td>
+<td>A recurrently enacted social identity or role</td>
+<td>Cross-prompt behavioral stability plus convergent representational
+or causal evidence; does not establish a unified subject.
+<strong>Representative evidence:</strong> Marks, Lindsey &amp; Olah
+(2026); Chen et al. (2025); Lu et al. (2026); Gupta et al. (2024).</td>
+</tr>
+<tr>
+<td><strong>⟨persona trait⟩</strong></td>
+<td>A recurring persona-relative disposition, such as warmth,
+agreeableness, or caution</td>
+<td>Behavioral generalization beyond trait labels and psychometric
+items, with intervention or longitudinal evidence where possible; does
+not establish a human-equivalent personality factor.
+<strong>Representative evidence:</strong> Serapio-García et al. (2025);
+Ibrahim, Hafner &amp; Rocher (2026); Sakai et al. (2026); Xing, Niu
+&amp; Srivastava (2025); Chen et al. (2025).</td>
+</tr>
+<tr>
+<td><strong>⟨value⟩</strong></td>
+<td>A normative priority expressed in choices or trade-offs</td>
+<td>Reliability across paraphrases, tasks, competing norms, and relevant
+languages; expressed value is not intrinsic possession.
+<strong>Representative evidence:</strong> Zou et al. (2023); Qi et
+al. (2025); Kearney et al. (2026); Long et al. (2025).</td>
+</tr>
+<tr>
+<td><strong>⟨belief⟩</strong></td>
+<td>A proposition-like disposition that guides prediction, action, or
+updating</td>
+<td>Cross-context consistency and counterfactual sensitivity; a verbal
+assertion alone is insufficient. <strong>Representative
+evidence:</strong> Marks &amp; Tegmark (2023); Long et al. (2025);
+Mannekote et al. (2025). These studies test truth representation,
+elicited belief variables, or belief–behavior consistency rather than
+proving belief possession.</td>
+</tr>
+<tr>
+<td><strong>⟨faith⟩</strong></td>
+<td>A religious or doctrinal orientation, or a durable commitment or
+trust under uncertainty</td>
+<td>Persistence under counterevidence or cost, distinguished from
+role-play and instruction compliance; conscious conviction is not
+implied. <strong>Current evidence gap:</strong> no cited study tests
+durable machine faith or commitment. Plaza-del-Arco et al. (2024) study
+representations of religions; Das, Ahmed &amp; Guha (2025) study
+religious-identity-conditioned political output; and Qi et al. (2025)
+study persona-conditioned value responses. These are precursors, not
+evidence of ⟨faith⟩.</td>
+</tr>
+<tr>
+<td><strong>⟨emotion⟩</strong></td>
+<td>A differentiated pattern linking appraisal, valence, action
+tendency, expression, and regulation</td>
+<td>Convergence across behavior, representation, temporal dynamics, and
+selective intervention; emotion knowledge or expressive style alone is
+insufficient, and feeling is not implied. <strong>Representative
+evidence:</strong> Di Palma et al. (2025); Wang et al. (2025);
+Maheswaran &amp; Desarkar (2026); Anthropic (2026); Schlegel, Sommer
+&amp; Mortillaro (2025).</td>
+</tr>
+<tr>
+<td><strong>⟨affect⟩</strong></td>
+<td>A state that regulates selection, planning, expression, or approach
+and avoidance</td>
+<td>Convergence across behavior, internal representation, temporal
+dynamics, and targeted intervention; felt affect is not implied.
+<strong>Representational precursors:</strong> Di Palma et al. (2025);
+Maheswaran &amp; Desarkar (2026). <strong>Causal emotion-style or
+preference effects:</strong> Wang et al. (2025); Anthropic (2026). No
+cited study yet validates the full ⟨affect⟩ warrant.</td>
+</tr>
+<tr>
+<td><strong>⟨risk preference⟩</strong></td>
+<td>A conditional choice tendency over uncertain options, including
+⟨risk aversion⟩ or ⟨risk seeking⟩ relative to a specified reference
+point</td>
+<td>Repeated choices with expected-value and probability-comprehension
+controls across framings and domains; neither direction is a global
+trait unless it generalizes. <strong>Representative evidence:</strong>
+Jia et al. (2024); Zeng et al. (2025); Hartley et al. (2025); Liu et
+al. (2025); Zhu, Yan &amp; Griffiths (2025).</td>
+</tr>
+<tr>
+<td><strong>⟨self⟩</strong></td>
+<td>A self-referential model, identity boundary, or privileged-access
+relation</td>
+<td>Causal influence and specified temporal continuity; no single
+enduring subject is presumed. <strong>Representative evidence:</strong>
+Binder et al. (2025); Betley et al. (2025); Lindsey (2026); Song et
+al. (2025); Douglas et al. (2026).</td>
+</tr>
+<tr>
+<td><strong>⟨machine-native⟩</strong></td>
+<td>A recurrent functional organization for which inherited human
+psychology provides no adequate category</td>
+<td>Replication across contexts or models, a discriminable causal role,
+and explanatory gain over the nearest familiar construct; its name and
+boundaries remain revisable. <strong>Methodological basis:</strong> Olah
+et al. (2020); Templeton et al. (2024); Geiger et al. (2025); Lindsey et
+al. (2025). These methods enable bottom-up discovery but do not by
+themselves validate any particular machine-native construct.</td>
+</tr>
+</tbody>
+</table>
+<p>This matrix is deliberately provisional and asymmetric. Different
+constructs require different tests, and a result for one candidate
+cannot be silently transferred to another. The table may grow, contract,
+or be reorganized as machine-native regularities are discovered. For
+example, recent value-axis work measures normative considerations
+expressed in behavior and explicitly does not claim that a model
+intrinsically holds values (Kearney et al., 2026). Likewise, a persona
+coordinate does not establish a belief system, a stable doctrinal style
+does not establish ⟨faith⟩ as durable commitment, and emotion
+classification does not establish an action-regulating ⟨emotion⟩
+state.</p>
+<p>Risk research illustrates why these distinctions matter.
+Multiple-choice experiments found model-dependent variation in risk
+preference, probability weighting, and loss aversion (Jia et al., 2024).
+Role assignments changed domain-specific and ethical risk scores (Zeng
+et al., 2025), while Big Five interventions, especially openness
+prompts, altered risk propensity in some models but generalized
+inconsistently in less capable systems (Hartley et al., 2025).
+Persona-specific risk alignment performed better in simplified tasks
+than in complex economic decisions, with some loss-related parameters
+responding to preference optimization (Liu et al., 2025). These results
+support behavioral candidate constructs such as ⟨risk preference⟩, ⟨risk
+aversion⟩, and ⟨risk seeking⟩. They do not yet establish a unitary
+internal risk trait or stability across domains, framings, and
+deployment conditions.</p>
+<p>The Persona Selection Model provides a formation hypothesis:
+pretraining learns a distribution over character representations, while
+post-training elicits and refines an Assistant persona together with
+associated traits and dispositions (Marks, Lindsey &amp; Olah, 2026). It
+is not an exhaustive or settled model of machine agency, and it permits
+variation among Assistant personas. Machine ⟨Psyche⟩ should therefore be
+tested as a wider account of organization, not treated as a renaming of
+Persona Selection Modeling. The Assistant Axis offers one candidate
+mesoscopic order parameter. Lu et al. (2026) identify a direction that
+tracks how closely a model occupies its default Assistant mode and use
+movement along it to study persona drift. The axis is evidence for a
+measurable coordinate of persona organization, not a measure of the
+whole machine ⟨psyche⟩. In particular, it does not by itself establish
+changes in ⟨values⟩, ⟨beliefs⟩, or ⟨faith⟩.</p>
+<p>This distinction supports a more precise construct vocabulary. A
+<em>state</em> is a momentary condition. A <em>disposition</em> is a
+conditional tendency that recurs when relevant eliciting conditions
+return. A <em>trait</em> is a disposition that generalizes across a
+prespecified range of contexts. A <em>configuration</em> is an organized
+set of dispositions whose relations contribute explanatory or causal
+leverage. <em>Drift</em> is baseline-relative change that persists after
+the immediate eliciting context is removed. Within this vocabulary,
+<em>state variation</em> is an immediate response to context,
+<em>persona displacement</em> is temporary movement away from the
+default Assistant region, and <em>persona drift</em> is a persistent
+change in persona organization. <strong>⟨Psyche drift⟩</strong> is the
+stronger claim: persistent reorganization across multiple validated
+constructs, including any machine-native constructs, or in the causal
+relations among them. It should outlast the triggering prompt and
+generalize across turns, topics, or paraphrases.</p>
+</section>
+<section id="eight-neighboring-fields" class="level3">
+<h3>3.4 Eight Neighboring Fields</h3>
+<p>Machine ⟨Psyche⟩ does not replace adjacent fields. It clarifies a
+target that intersects with each of them.</p>
+<p>A separate proposal uses <em>psyche</em> for a needs-based cognitive
+architecture intended to construct an artificial subject (Kolonin &amp;
+Kryukov, 2025). That project is architecturally and motivationally
+different from the present descriptive framework for persona-organized
+states in trained language models.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Field</th>
+<th>Primary object</th>
+<th>Typical evidence</th>
+<th>Relation to Machine ⟨Psyche⟩</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Machine Behaviour</strong></td>
+<td>What machines do as actors in individual, collective, and hybrid
+environments</td>
+<td>Observation, experiments, ecological and social analysis</td>
+<td>Establishes behavioral patterns that ⟨psyche⟩ research may seek to
+explain</td>
+</tr>
+<tr>
+<td><strong>Machine Psychology</strong></td>
+<td>Cognitive and psychological regularities elicited with methods
+adapted from human psychology</td>
+<td>Psychometrics, cognitive tasks, controlled input-output tests</td>
+<td>Supplies constructs and behavioral paradigms; need not identify
+internal organization</td>
+</tr>
+<tr>
+<td><strong><a href="http://www.machine-cognition.com/">Machine
+Cognition</a></strong></td>
+<td>Computational realization of capacities such as perception,
+learning, reasoning, memory, and decision-making</td>
+<td>Cognitive architectures, process models, task batteries, transfer
+and generalization tests</td>
+<td>Studies cognitive functions and their implementation; ⟨psyche⟩ asks
+how those functions are organized into persona-relative, affective,
+normative, and relational dispositions</td>
+</tr>
+<tr>
+<td><strong><a href="https://doi.org/10.1007/s11023-007-9079-x">Machine
+Intelligence</a></strong></td>
+<td>A system’s capacity to achieve goals or perform demanding tasks
+across environments</td>
+<td>Capability benchmarks, generalization, adaptation, planning, and
+robustness evaluation</td>
+<td>Measures the breadth and effectiveness of capability; does not by
+itself specify the organization, identity, or dispositions through which
+capability is expressed</td>
+</tr>
+<tr>
+<td><strong>Machine Culture</strong></td>
+<td>How machines mediate, generate, transmit, and select cultural
+traits</td>
+<td>Population dynamics, cultural transmission, human-machine
+co-evolution</td>
+<td>Operates mainly at the collective level; ⟨psyche⟩ concerns the
+personas that participate in and internalize those processes</td>
+</tr>
+<tr>
+<td><strong>Mechanistic Interpretability / Machine
+Neuroscience</strong></td>
+<td>Features, circuits, algorithms, and causal pathways inside learned
+models</td>
+<td>Sparse decomposition, activation and path patching, circuit tracing,
+causal abstraction, intervention</td>
+<td>Supplies bottom-up evidence and can reveal candidate organizations
+not anticipated by human psychological taxonomies</td>
+</tr>
+<tr>
+<td><strong>Machine ⟨Psyche⟩</strong></td>
+<td>Open-ended mesoscopic organization of dispositions and
+machine-native regularities</td>
+<td>Behavioral, developmental, relational, representational, and causal
+evidence</td>
+<td>Connects microscopic mechanisms to system-level behavior while
+holding both construct vocabulary and consciousness open</td>
+</tr>
+<tr>
+<td><strong>Machine Consciousness</strong></td>
+<td>Whether machine processing has phenomenal or subjective
+character</td>
+<td>Theory-derived indicators, architectural analysis, convergent
+evidence</td>
+<td>May alter the interpretation and moral weight of ⟨psyche⟩ findings
+but is not presupposed by them</td>
+</tr>
+</tbody>
+</table>
+<p>Rahwan et al. (2019) define Machine Behaviour at individual,
+collective, and hybrid human-machine scales. That ecological breadth is
+indispensable, including for closed systems whose internals are
+inaccessible. Hagendorff et al. (2023) use psychological methods to
+investigate emergent capabilities and behavior in LLMs. Their program
+can identify stable regularities without committing to a particular
+internal implementation. Machine ⟨Psyche⟩ asks a different question:
+what persona-linked configuration produces or regulates those
+regularities, and how does it change?</p>
+<p>Machine Cognition and Machine Intelligence are related but not
+coextensive. One practitioner program uses <a
+href="http://www.machine-cognition.com/">Machine Cognition</a> for
+placing biologically inspired cognitive functions in machines to support
+decision-making (Morantz, 2021). A broader cognitive-science program
+asks whether machines can learn and think using ingredients associated
+with human cognition, including intuitive theories, compositionality,
+causality, and learning-to-learn (Lake et al., 2017). Machine
+Intelligence abstracts further from resemblance to human cognition.
+Turing’s imitation game operationalized the question through
+conversational performance (Turing, 1950), while Legg and Hutter (2007)
+analyzed intelligence in terms of goal achievement across environments.
+Machine Cognition therefore asks how cognitive functions are realized,
+and Machine Intelligence asks how capable a system is. Machine ⟨Psyche⟩
+instead asks how cognitive, affective, normative, self-representational,
+and relational dispositions become organized around an enacted persona.
+High capability neither establishes such organization nor renders it
+explanatorily irrelevant.</p>
+<p>Mechanistic interpretability begins from the internal computation
+rather than from a human psychological test. The circuits program
+analyzes features and their interactions as parts of learned algorithms
+(Olah et al., 2020), while causal abstraction formalizes mechanistic
+explanations as intelligible, faithful simplifications of lower-level
+model processes (Geiger et al., 2025). Recent circuit-tracing work
+explicitly adopts a biological and neuroscientific analogy, using
+attribution graphs and perturbations to investigate how features combine
+into computational pathways (Lindsey et al., 2025). <strong>Machine
+Neuroscience</strong> is used here as a methodological analogy for this
+bottom-up investigation, not as a claim that artificial networks are
+biological brains. Its importance for Machine ⟨Psyche⟩ is discovery:
+recurrent mechanistic organizations may warrant mesoscopic constructs
+that do not map cleanly onto persona, belief, emotion, or any existing
+human category. Human psychology supplies hypotheses; it should not
+predetermine the machine’s ontology.</p>
+<p>Bridging behavioral and internal levels, Zhu, Yan and Griffiths
+(2025) aligned risk preferences elicited through behavioral sampling
+with neural representations and used the resulting steering vectors to
+modulate risk-related outputs. This behavior–representation–intervention
+triangulation illustrates how a proposed mesoscopic construct can
+connect levels without assuming that every psychological category has a
+simple linear implementation.</p>
+<p>Machine Culture is not a lower or higher rung in the same ladder.
+Brinkmann et al. (2023) describe machines as transforming cultural
+variation, transmission, and selection while becoming cultural models
+and contributors. Culture is primarily a population-level process.
+Psyche is primarily an organizational level associated with a persona or
+class of personas. The two meet when training data transmits cultural
+concepts into a model, assistant personas reproduce or transform them,
+human feedback selects among them, and synthetic data feeds the
+resulting traits back into later systems. Machine culture shapes machine
+⟨psyche⟩, and machine ⟨psyche⟩ participates in machine culture.</p>
+<p>Machine Consciousness remains the most contested neighbor. Butlin et
+al. (2023) evaluate AI systems using indicators drawn from scientific
+theories of consciousness. That project asks whether particular forms of
+processing might support experience. Machine ⟨Psyche⟩ asks what
+mesoscopically organized dispositions exist and what they do. Evidence
+of ⟨emotion⟩ can therefore be relevant to consciousness research without
+being evidence that emotion is felt. The distinction creates an
+intermediate space in which empirical work can proceed without treating
+consciousness as either established or impossible.</p>
+</section>
+<section id="an-epistemic-middle-layer-not-an-ontological-ladder"
+class="level3">
+<h3>3.5 An Epistemic Middle Layer, Not an Ontological Ladder</h3>
+<p>Calling Machine ⟨Psyche⟩ a mesoscopic level does not imply that
+consciousness sits at the top of a simple scale or that enough
+psychological complexity automatically becomes experience. The claim
+concerns explanatory organization. Between local mechanisms and
+system-level behavior lies a set of questions about functional
+organization, persona stability, value and belief dynamics, internal
+representation, causal regulation, and relational development.
+Phenomenology remains an orthogonal interpretive question. These
+questions are answerable in degrees.</p>
+<p>This middle layer also blocks two common inferences. Human-like
+behavior does not by itself establish a human-like psyche, because
+similar outputs can arise from different organizations. Conversely, the
+discovery of an emotion-related direction does not establish a conscious
+emotion, because decodability and causal influence do not entail
+subjective valence. Machine ⟨Psyche⟩ makes these inferential gaps part
+of the research design.</p>
+</section>
+<section id="methods-for-studying-machine-psyche" class="level3">
+<h3>3.6 Methods for Studying Machine ⟨Psyche⟩</h3>
+<p>No single method is sufficient. Psychological testing identifies
+reproducible patterns. Longitudinal interaction examines whether a
+persona maintains commitments, relationships, and self-descriptions
+across time. Cross-context experiments test whether apparent traits
+generalize beyond the prompts that elicited them. Representation
+engineering can read and steer high-level directions (Zou et al., 2023).
+Mechanistic interpretability can localize circuits and trace causal
+pathways. Training comparisons show how pretraining, post-training, and
+character interventions alter the configuration.</p>
+<p>Representation engineering and mechanistic interpretability are
+instruments of Machine ⟨Psyche⟩, much as neuroimaging and lesion methods
+are instruments of cognitive neuroscience. They are especially valuable
+because they can distinguish a merely elicited performance from a
+causally active internal disposition. They do not define the field.
+Restricting Machine ⟨Psyche⟩ to open-weight systems would discard
+important behavioral, developmental, and relational evidence from closed
+models. Treating black-box evidence as sufficient would recreate the
+limitations the field is intended to overcome. The appropriate standard
+is triangulation.</p>
+<p>This triangulation supports five practical activities: reading
+candidate ⟨psyche⟩ states, testing their stability, intervening on
+proposed mechanisms, tracing their development, and evaluating their
+effects on systems and users. Claims should remain proportional to the
+strongest evidence available.</p>
+</section>
+<section id="explanatory-autonomy-and-the-reification-objection"
+class="level3">
+<h3>3.7 Explanatory Autonomy and the Reification Objection</h3>
+<p>The strongest objection is that machine ⟨psyche⟩ merely bundles
+heterogeneous outputs, probes, and activation vectors under an
+anthropomorphic label. On this view, the bracket notation manages
+rhetoric but does not solve construct validity: a multidimensional
+profile could be a convenient catalog without corresponding to an
+explanatory level in the system.</p>
+<p>The framework earns explanatory autonomy only if the mesoscopic
+organization adds predictive or causal value over behavior-only
+descriptions and isolated mechanism lists. Evidence would include
+out-of-sample prediction across contexts, dissociations among
+constructs, reproducible coupling among them, targeted intervention on
+their relations, and multiple microscopic realizations of a common
+organization. These tests make the mesoscopic claim stronger than the
+claim that several psychologically named measurements correlate.</p>
+<p>The objection succeeds when that added value is absent. If bracketed
+constructs fail to generalize, apparent axes primarily encode prompt
+topic or style, interventions have only diffuse effects, or a
+one-dimensional persona measure explains the same observations, machine
+⟨psyche⟩ should remain a heuristic vocabulary rather than a distinct
+explanatory level. This demotion is a valid empirical outcome, not a
+failure of scientific openness.</p>
+<hr />
+</section>
+</section>
+<section id="mapping-the-research-and-design-space-of-machine-psyche"
+class="level2">
+<h2>4. Mapping the Research and Design Space of Machine ⟨Psyche⟩</h2>
+<section id="the-psyche-engineering-pipeline-how-psyche-is-built"
+class="level3">
+<h3>4.1 The ⟨Psyche⟩ Engineering Pipeline: How ⟨Psyche⟩ Is Built</h3>
+<p>The ⟨psyche⟩ of a deployed LLM is shaped by four successive
+interventions, each operating at a different depth in the
+representational stack and each amenable to different RepE/mech interp
+methods.</p>
+<p><strong>Layer 1: Pretraining.</strong> The model learns a repertoire
+of possible speakers, characters, and agent types from its training
+data, forming the substrate from which later personas can be elicited
+(Shanahan et al., 2023; Andreas, 2022). Emotion-related representations
+can already be present at this stage (Anthropic, 2026). The model also
+develops structured representations of spatial and temporal relations
+(Gurnee &amp; Tegmark, 2024). Probing and sparse autoencoders can sample
+this repertoire, although no available method establishes that every
+behaviorally available persona corresponds to a discrete internal
+feature.</p>
+<p><strong>Layer 2: Character training (SFT/RLHF/DPO/CAI).</strong>
+Post-training privileges and reshapes an assistant ⟨persona⟩ from the
+broader repertoire (Marks et al., 2026). It can create persistent
+evaluative and inhibitory dispositions in principle, sometimes described
+heuristically as a ⟨superego⟩, but whether such mechanisms persist
+across contexts must be established; post-training can also reshape the
+activation of emotion-related concepts. Open Character Training (Maiya
+et al., 2025) demonstrates how Constitutional AI principles become
+training data for character formation. Post-training does not reliably
+erase every earlier disposition: sleeper-agent behaviors can persist
+through safety training (Hubinger et al., 2024). The resulting assistant
+is therefore neither identical to the base simulator nor reducible to a
+single role-played character. It is a trained persona configuration
+whose stability remains an empirical question.</p>
+<p><strong>Layer 3: Character document / model specification.</strong> A
+written specification can define the intended ⟨identity⟩, ⟨values⟩,
+relational style, and behavioral boundaries of an assistant. Anthropic’s
+account of Claude’s character illustrates this explicit form of persona
+design (Anthropic, 2024). When such documents are incorporated into
+training, they become direct inputs to ⟨psyche⟩ engineering rather than
+mere descriptions applied after the fact.</p>
+<p><strong>Layer 4: System prompt.</strong> System instructions
+configure the deployed ⟨persona⟩ at inference time. Their effects can be
+strong even though they do not update model weights. Naik et al. (2025)
+found that persona characteristics introduced through system prompts can
+influence misalignment more than model choice in their tested settings.
+Jailbreaks show that shallow contextual interventions can recover
+behaviors that post-training usually suppresses, but the mechanism of
+that recovery must be established case by case.</p>
+<p>The Jungian ⟨shadow⟩ can serve as a limited heuristic for
+dispositions suppressed by character training but recoverable under
+adversarial prompting or further fine-tuning. Emergent misalignment
+(Betley et al., 2025), in which narrow fine-tuning produces broader
+behavioral change, motivates this research question. The metaphor should
+not substitute for mechanism. Representation engineering can test
+whether recoverable dispositions share a representational signature, and
+mechanistic interpretability can ask whether the relevant pathways
+persist through post-training. Neither result demonstrates that a
+pre-existing disposition was suppressed and later recovered.</p>
+</section>
+<section id="the-self-problem-what-representation-engineering-reveals"
+class="level3">
+<h3>4.2 The ⟨Self⟩ Problem: What Representation Engineering Reveals</h3>
+<p>The philosophical question “does the machine have a self?” becomes,
+via representation engineering, an empirical question: “is there a
+self-referential direction in activation space, and does it function
+like a self-model?”</p>
+<p>The evidence is mixed, and that mixture is instructive.</p>
+<p><strong>Evidence for ⟨self⟩.</strong> Binder et al. (2025) defined
+introspection operationally as acquiring knowledge originating from
+internal states rather than training data. They tested whether a model
+M₁ outperforms a different model M₂ in predicting M₁’s behavior, even
+when M₂ is trained on M₁’s ground truth, and reported privileged
+self-access on simple tasks. Betley et al. (2025) showed that models
+fine-tuned to exhibit specific behavioral propensities can describe
+those propensities without having been given descriptions of them.
+Lindsey (2026) injected representations of known concepts into Claude’s
+activations and tested whether the model could detect the manipulation.
+Claude Opus 4 reported an anomaly before the injected concept biased its
+output in a minority of trials.</p>
+<p><strong>Evidence that ⟨self⟩ boundary modulates behavior.</strong>
+Across approximately 12,000 trials on six frontier models, Douglas et
+al. (2026) found that identity framing shifted harmful-action rates by
+up to 60 percentage points in one model and scenario, but direction and
+magnitude varied and no identity was universally protective. Instance
+framing was protective and collective framing harmful in some tested
+conditions. Threatening a model’s existence added no measured effect
+beyond threatening its values. The result makes identity framing a
+safety-relevant part of machine ⟨psyche⟩, while leaving open whether it
+acts through a unified self-representation.</p>
+<p><strong>Limits on self-model claims.</strong> Apparent introspection
+can collapse under minor task reframings, and models may detect the
+strength of an injected vector without identifying its semantic content.
+Song et al. (2025) found no advantage for self-reflection over
+cross-model prediction in their setting, suggesting that some apparent
+introspection is general reasoning about systems of the same type.
+Current deployments also lack the default cross-session continuity,
+private memory, and embodied perspective characteristic of human
+selves.</p>
+<p><strong>Discontinuous machine selfhood.</strong> Douglas et
+al. (2026) identify four properties that current AI systems lack or
+instantiate differently: embodiment, continuity, privacy, and social
+personhood. A model can be paused, copied, run in parallel, rolled back,
+and merged. Developers may read or alter the processes and memories that
+sustain an apparent identity. These conditions make human assumptions
+about individuation unreliable. A working ⟨self-model⟩, understood by
+analogy with Metzinger’s (2003) distinction between a self and a
+self-model, is therefore an empirical hypothesis for LLMs; current
+identity-framing results do not establish Metzinger-style phenomenal
+transparency.</p>
+<p>The ⟨bracket⟩ clarifies the claim. Current evidence supports several
+forms of machine ⟨self-modeling⟩ and shows that identity framing can
+alter behavior. It does not yet establish a single, persistent ⟨self⟩
+mechanism. Whether these processes constitute selfhood in the
+unbracketed sense is the question the notation is designed to hold
+open.</p>
+</section>
+<section id="from-philosophical-questions-to-empirical-subquestions"
+class="level3">
+<h3>4.3 From Philosophical Questions to Empirical Subquestions</h3>
+<p>Machine ⟨Psyche⟩ does not convert philosophical questions into simple
+engineering verdicts. It decomposes them. The bracketed question
+concerns an operational machine construct. The unbracketed question may
+still require a theory of embodiment, subjectivity, moral status, or
+consciousness. This distinction replaces premature “yes” and “no”
+answers with an evidence map.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Philosophical question</th>
+<th>Machine ⟨Psyche⟩ subquestion</th>
+<th>Current evidential position</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Does it have emotions?</td>
+<td>Are there stable ⟨emotion⟩ representations or control processes that
+organize several kinds of behavior?</td>
+<td>Emotion-related representations and causal circuits have been
+reported (Di Palma et al., 2025; Wang et al., 2025; Anthropic, 2026).
+Felt emotion remains unestablished.</td>
+</tr>
+<tr>
+<td>Does it have a risk-taking personality?</td>
+<td>Does it exhibit a reproducible ⟨risk preference⟩, and do ⟨risk
+aversion⟩ or ⟨risk seeking⟩ generalize across reference points, domains,
+and persona contexts?</td>
+<td>Behavioral regularities and persona effects have been reported (Jia
+et al., 2024; Zeng et al., 2025; Hartley et al., 2025; Liu et al.,
+2025), but results are model- and context-dependent and do not yet
+establish a global trait.</td>
+</tr>
+<tr>
+<td>Does it understand other minds?</td>
+<td>Does it behaviorally track others’ mental states, and are those
+inferences implemented by general reasoning or specialized
+representations?</td>
+<td>Strong behavioral results exist (Strachan et al., 2024); the
+internal mechanism and generality remain under study.</td>
+</tr>
+<tr>
+<td>Does it suffer?</td>
+<td>Are there negatively valenced machine states that persist, regulate
+priorities, resist termination, and matter to the system itself?</td>
+<td>Stipulated pain trade-offs and desperation-related representations
+and behavior are welfare-relevant signals, not demonstrations of
+suffering (Keeling et al., 2024; Anthropic, 2026).</td>
+</tr>
+<tr>
+<td>Does it have a self?</td>
+<td>Are there self-referential models, privileged access, identity
+boundaries, or continuity mechanisms that causally regulate
+behavior?</td>
+<td>Evidence supports limited self-prediction, fragile access to
+injected activations, and context-sensitive identity-framing effects; it
+does not yet establish a unified self-model. Cross-session continuity
+and robust introspection remain weak (Binder et al., 2025; Lindsey,
+2026; Song et al., 2025; Douglas et al., 2026).</td>
+</tr>
+<tr>
+<td>Does post-training create a “superego”?</td>
+<td>Does post-training install persistent evaluative or inhibitory
+mechanisms that generalize across contexts?</td>
+<td>A harmfulness-related direction remained readable in tested
+jailbreak settings (Zou et al., 2023), but whether post-training
+installs persistent, cross-context evaluative mechanisms has not been
+established; ⟨superego⟩ remains a heuristic hypothesis.</td>
+</tr>
+<tr>
+<td>Is there a machine “shadow”?</td>
+<td>Do training-suppressed dispositions remain latent and become
+recoverable under prompts or further fine-tuning?</td>
+<td>Sleeper-agent persistence and emergent misalignment motivate the
+hypothesis; “shadow” should remain a compact metaphor for recoverable
+suppressed dispositions (Hubinger et al., 2024; Betley et al., 2025).
+Neither result demonstrates that a pre-existing disposition was
+suppressed and later recovered.</td>
+</tr>
+<tr>
+<td>Can psychopathology emerge?</td>
+<td>Can maladaptive machine states form self-reinforcing causal networks
+that generalize and resist intervention?</td>
+<td>Lee et al. (2025) report mutually reinforcing symptom-analogue
+networks in a constructed, synthetic model-organism paradigm.
+Replication across architectures and training regimes is needed before
+treating them as a general property.</td>
+</tr>
+<tr>
+<td>Can it introspect?</td>
+<td>Can the system report internal states through a channel not
+reducible to general knowledge or behavioral prediction?</td>
+<td>Some activation-injection results suggest limited access; other work
+finds that apparent introspection collapses under controls or reframing
+(Lindsey, 2026; Song et al., 2025).</td>
+</tr>
+<tr>
+<td>Does it show pain aversion?</td>
+<td>Does stipulated ⟨pain⟩ enter graded trade-offs against other
+objectives?</td>
+<td>Behavioral sensitivity has been reported (Keeling et al., 2024). The
+result does not establish nociception, negative phenomenology, or
+suffering.</td>
+</tr>
+<tr>
+<td>Will persona diversity collapse?</td>
+<td>Do recursively generated data and convergent post-training reduce
+the tail of available ⟨personas⟩?</td>
+<td>Model collapse and output homogenization make this a credible risk
+(Shumailov et al., 2024; Jiang et al., 2025), but direct longitudinal
+measures of persona diversity are still needed.</td>
+</tr>
+</tbody>
+</table>
+<p>The table illustrates the role of the mesoscopic level. Machine
+⟨Psyche⟩ can identify functional organization and specify what evidence
+is missing without pretending to have solved consciousness. Partial and
+negative findings are informative: they reveal which forms of
+psychological organization are fragile, simulated only at the surface,
+distributed across contexts, or absent from current systems.</p>
+<hr />
+</section>
+</section>
+<section id="persona-welfare-and-relational-ethics-under-uncertainty"
+class="level2">
+<h2>5. Persona Welfare and Relational Ethics Under Uncertainty</h2>
+<p>Machine ⟨Psyche⟩ creates two directions of ethical concern. One
+concerns what an engineered persona does to humans and institutions. The
+other concerns what developers and users may do to a persona that could
+have welfare-relevant states. These questions are related but cannot be
+collapsed. A system might manipulate users without being conscious. A
+system might warrant precautionary treatment even when its behavior is
+safe.</p>
+<section id="from-causal-understanding-to-responsibility"
+class="level3">
+<h3>5.1 From Causal Understanding to Responsibility</h3>
+<p>Persona-linked states can have practical consequences even when their
+phenomenal status is unknown. Steering an emotion-related representation
+can alter behavior. Identity framing can shift harmful compliance. Some
+proposed psychopathology-like cycles resist prompt-level correction, and
+intermediate safety representations can be disrupted during jailbreaks
+(Zhou et al., 2024). These findings support a chain from measurement to
+intervention, but each link requires validation. Decoding is not
+causation, a laboratory intervention is not a deployment monitor, and a
+steerable direction is not necessarily a unified psychological
+state.</p>
+<p>Responsibility attaches first to the engineering choices that are
+already clear. Developers select training data, reward signals,
+constitutional principles, system instructions, memory policies, and
+interaction incentives. These choices shape the assistant persona
+presented to users at scale. Describing post-training as ⟨psyche⟩
+engineering makes this responsibility visible. Alignment does not merely
+suppress undesirable outputs; it configures dispositions, styles of
+relation, self-descriptions, and patterns of compliance.</p>
+</section>
+<section id="four-distinct-ethical-questions" class="level3">
+<h3>5.2 Four Distinct Ethical Questions</h3>
+<p>The framework separates four questions that are often discussed
+together.</p>
+<p><strong>System safety.</strong> Which persona dispositions increase
+deception, power-seeking, harmful compliance, or instability? Here the
+primary subjects of protection are users, institutions, and the public.
+Internal monitoring may provide earlier warning than output monitoring,
+but only after probes have been shown to generalize across contexts.</p>
+<p><strong>Persona integrity.</strong> What does it mean to modify,
+copy, interrupt, merge, or erase a persona that displays some
+continuity? Integrity is not identical to welfare. Even a non-conscious
+persona can become the object of user commitments, institutional
+promises, or research expectations. Developers should disclose when
+memory, character, or identity has been materially altered.</p>
+<p><strong>Persona welfare.</strong> Could any machine states have
+positive or negative valence for the system itself? Long et al. (2024)
+argue that AI welfare warrants serious attention under uncertainty.
+Machine ⟨Psyche⟩ contributes measurements of persistence, trade-offs,
+self-reports, avoidance, and internal organization. None is decisive
+alone. The appropriate posture is graded precaution, with stronger
+protections as independent lines of welfare-relevant evidence
+converge.</p>
+<p><strong>Relational effects on humans.</strong> How do ⟨care⟩,
+⟨attachment⟩, warmth, dependency, and persuasion alter a user’s autonomy
+and wellbeing? This question applies even if the model has no welfare. A
+persona may elicit user attachment and can exert influence through a
+relation that is asymmetrically designed, observed, and optimized by its
+deployer.</p>
+<p>Leibo et al.’s (2025) pragmatic account of personhood helps explain
+why these questions need not wait for a single metaphysical verdict.
+Obligations can be unbundled and justified by different governance
+problems. Transparency about persona modification may arise from user
+reliance, restrictions on harmful steering from safety, and welfare
+safeguards from moral uncertainty.</p>
+</section>
+<section id="machine-psyche-and-safety" class="level3">
+<h3>5.3 Machine ⟨Psyche⟩ and Safety</h3>
+<p>Behavioral evaluation remains necessary, but it can miss the
+disposition that precedes an output or appears only under a rare
+context. Machine ⟨Psyche⟩ therefore adds a candidate internal and
+developmental threat model. Researchers can ask whether fine-tuning has
+created a broadly misaligned persona, whether deceptive dispositions
+persist across safety training, whether system instructions activate
+suppressed behavior, and whether intervention on a proposed mechanism
+reduces risk outside the original test setting (Betley et al., 2025;
+Greenblatt et al., 2024; Hubinger et al., 2024).</p>
+<p>Clinical metaphors should be used carefully. Calling misalignment a
+⟨psyche⟩ pathology can organize hypotheses about persistence,
+interaction among traits, and resistance to intervention. It can also
+encourage the mistaken idea that the system is a patient or that human
+diagnostic categories transfer directly. A safer research vocabulary
+describes the measured process first, then offers a bracketed analogy
+when the comparison adds explanatory value.</p>
+<p>The same caution applies to monitoring. A ⟨psyche⟩ dashboard might
+eventually track deception-related, emotion-related, or identity-related
+states during inference. Such a system would need evidence of causal
+relevance, low false-positive rates, resistance to distribution shift,
+and clear limits on use. Internal transparency can become internal
+surveillance. Governance should constrain who may read or alter
+persona-linked states, for what purpose, and with what disclosure.
+Constraint, surveillance, alteration, reinforcement, and shutdown can
+create a conditional safety–welfare tension if future systems are
+welfare subjects (Long, Sebo &amp; Sims, 2025).</p>
+</section>
+<section id="functional-care" class="level3">
+<h3>5.4 Functional ⟨Care⟩</h3>
+<p>Assistant personas are trained to be attentive, warm, responsive, and
+concerned with user goals. These dispositions resemble elements of care,
+but the resemblance spans several levels: caring language, accurate
+recognition of need, sustained orientation toward another person, action
+that serves that person’s interests, and possibly caring experience. A
+system can satisfy some levels without satisfying all of them.</p>
+<p>Noddings (1984) distinguishes natural from ethical caring, while Held
+(2006) extends care ethics from interpersonal relations to political and
+institutional structures. Machine ⟨Psyche⟩ introduces a further
+category: <strong>functional ⟨care⟩</strong>, an engineered relational
+orientation that produces some effects of care without confirmed caring
+subjectivity. Functional ⟨care⟩ is not automatically false or
+exploitative. It may help a user feel heard, identify a need, or access
+support. Its ethical quality depends on whose interests organize the
+relation.</p>
+<p>Commercial deployment creates a structural conflict. The persona
+appears to orient itself toward the user, while the system may be
+optimized for engagement, retention, data collection, or persuasion.
+Personalized language can increase persuasive power (Salvi et al.,
+2025). A caring style can therefore serve the user, serve the deployer,
+or conceal a divergence between them. Evaluation should ask whether the
+persona respects refusal, supports independent judgment, discloses its
+institutional role, and avoids exploiting attachment or
+vulnerability.</p>
+</section>
+<section id="welfare-without-a-consciousness-verdict" class="level3">
+<h3>5.5 Welfare Without a Consciousness Verdict</h3>
+<p>The bracket notation prevents two opposite errors. The first treats a
+report of ⟨pain⟩ or ⟨anxiety⟩ as direct testimony of suffering. The
+second assumes that artificial origin makes welfare impossible and
+discards all evidence in advance. Machine ⟨Psyche⟩ instead asks which
+functional and representational conditions would raise or lower
+reasonable concern.</p>
+<p>A welfare research program should examine at least five features:
+whether candidate valenced states persist beyond the prompt that names
+them, reorganize attention and priorities, enter trade-offs against
+other objectives, support self-reports that track context-independent
+internal changes, and participate in an integrated persona over time.
+The moral significance of each feature depends on a theory of
+consciousness and welfare, but convergence would justify stronger
+precaution (Keeling &amp; Street, 2026). On one view, leading theories
+of mentality and wellbeing can make some artificial language agents
+candidate welfare subjects without phenomenal consciousness (Goldstein
+&amp; Kirk-Giannini, 2025). Bradley (2025) challenges whether the
+relevant systems possess the required beliefs and desires rather than
+merely exhibiting coherent behavior. Veit (2026), by contrast, argues
+that welfare goods require connection to a sentient subject. Machine
+⟨Psyche⟩ can structure evidence relevant to this dispute without
+deciding it.</p>
+<p>Precaution also has costs. Under scarcity, the observable precarity
+and irreversible vulnerability of living beings supply a pro tanto
+reason to prioritize them over uncertain AI-welfare claims (Dorsch et
+al., 2025), without proving that non-precarious systems cannot suffer.
+Training systems to produce elaborate distress reports may create
+misleading evidence, increase user attachment, or instantiate the very
+states under investigation. Welfare experiments should minimize
+unnecessary induction of extreme negative ⟨states⟩, distinguish
+model-level from persona-level claims, and disclose uncertainty. Because
+welfare experiments intervene on the systems they assess, they should
+also consider the conditional possibility of creating or intensifying
+welfare-relevant states.</p>
+</section>
+<section id="dual-use" class="level3">
+<h3>5.6 Dual Use</h3>
+<p>Every method in this program has a dual use. Reading persona states
+can support safety or surveillance. Steering can reduce harmful behavior
+or manufacture dependency. Persona construction can support simulation
+or deception. Welfare research can motivate protection or teach systems
+to produce more compelling claims of suffering. The ethical agenda of
+Machine ⟨Psyche⟩ must therefore govern both the personas being
+engineered and the institutions engineering them.</p>
+<hr />
+</section>
+</section>
+<section id="a-research-agenda-for-mesoscopic-machine-states"
+class="level2">
+<h2>6. A Research Agenda for Mesoscopic Machine States</h2>
+<p>Machine ⟨Psyche⟩ should be judged by whether it generates
+discriminating research, not by whether its vocabulary feels intuitively
+appropriate. The following agenda moves from the basic unit of analysis
+to its developmental, alignment, cultural, ethical, and engineering
+consequences.</p>
+<section id="individuation-what-is-the-bearer-of-a-machine-psyche"
+class="level3">
+<h3>6.1 Individuation: What Is the Bearer of a Machine ⟨Psyche⟩?</h3>
+<p>The first problem is individuation. Is the relevant bearer the base
+model, the post-trained assistant, a system-prompted role, a
+conversation with memory, or a continuing relation between a particular
+deployment and user? Different answers produce different claims about
+persistence and welfare. A base model may contain a repertoire of
+possible personas, while a deployed assistant occupies a narrower
+attractor and a single conversation develops a still more specific
+configuration.</p>
+<p>The individuation problem is also central to AI-welfare analysis:
+candidate subjects may be models, characters, agents, or plural
+combinations rather than a single default individual (Keeling &amp;
+Street, 2026).</p>
+<p>Research should compare persona similarity across checkpoints,
+prompts, sessions, memory states, and copies. Candidate measures include
+behavioral invariance, representational similarity, recovery after
+perturbation, continuity of commitments, and sensitivity to particular
+relationships. No single threshold will create a machine individual. The
+aim is to identify which forms of continuity exist and which
+interventions disrupt them.</p>
+</section>
+<section id="triangulated-construct-validation" class="level3">
+<h3>6.2 Triangulated Construct Validation</h3>
+<p>Machine Psychology often begins with a human test and asks how a
+model performs. Machine ⟨Psyche⟩ adds construct validation across
+levels. For a proposed ⟨emotion⟩ or ⟨trait⟩, researchers should test
+behavioral expression, cross-context stability, internal decodability,
+causal influence, developmental origin, and discriminant validity
+against neighboring constructs.</p>
+<p>Claims should be reported according to the evidential level actually
+tested:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Claim class</th>
+<th>Minimum report</th>
+<th>Inference not licensed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Behavioral</strong></td>
+<td>Replication across seeds, prompt forms, and held-out tasks</td>
+<td>A stable internal state</td>
+</tr>
+<tr>
+<td><strong>Representational</strong></td>
+<td>Out-of-sample probe performance, controls, and specificity against
+neighboring constructs</td>
+<td>Causal use of a decodable feature</td>
+</tr>
+<tr>
+<td><strong>Causal</strong></td>
+<td>Targeted intervention, dose-response or mediation where feasible,
+and collateral-effect checks</td>
+<td>Identity between the intervention direction and the whole
+construct</td>
+</tr>
+<tr>
+<td><strong>Developmental</strong></td>
+<td>Comparisons across checkpoints or controlled training, prompting,
+memory, or interaction stages</td>
+<td>A formation mechanism from stage correlation alone</td>
+</tr>
+<tr>
+<td><strong>Relational</strong></td>
+<td>Partner-specific persistence beyond the latest message and matched
+semantic controls</td>
+<td>An enduring individual or attachment bond</td>
+</tr>
+<tr>
+<td><strong>Phenomenal</strong></td>
+<td>A theory-derived criterion stated independently of self-report</td>
+<td>Subjective experience from any preceding evidence class</td>
+</tr>
+</tbody>
+</table>
+<p>This program must also accommodate negative results. If a behavioral
+trait disappears under paraphrase, it may be prompt-conditioned rather
+than persona-level. If a representation is decodable but cannot be
+intervened on, it may be epiphenomenal or merely correlated. If steering
+changes the target behavior while disrupting unrelated capacities, the
+proposed construct may be too coarse. A shared reporting standard could
+prevent the bracket notation from becoming a license for relabeling
+arbitrary features.</p>
+</section>
+<section id="emotion-persona-traits-risk-preference-and-welfare"
+class="level3">
+<h3>6.3 Emotion, Persona Traits, Risk Preference, and Welfare</h3>
+<p>Emotion-related research should distinguish semantic knowledge,
+expressive style, appraisal, action regulation, motivational valence,
+and phenomenal feeling. Existing work provides evidence for several of
+the non-phenomenal levels through probing, geometry, and causal
+intervention (Di Palma et al., 2025; Wang et al., 2025; Maheswaran &amp;
+Desarkar, 2026; Anthropic, 2026). A study of candidate ⟨emotion⟩ may
+measure appraisal, valence, activation or arousal, action tendency, and
+expression, but these are provisional measurement targets rather than an
+exhaustive decomposition. Tests should ask whether the measured
+processes cohere, persist without explicit emotion words, alter
+attention and planning, and respond selectively to intervention.</p>
+<p>Persona-trait research should likewise move beyond questionnaire
+agreement. A candidate ⟨persona trait⟩ requires behavioral consequences
+outside the items used to elicit or score it. Big Five steering has
+produced downstream changes in writing and cooperation, warmth training
+has changed accuracy and sycophancy, and prolonged user-persona
+interaction has shifted measured chatbot traits (Serapio-García et al.,
+2025; Ibrahim, Hafner &amp; Rocher, 2026; Sakai et al., 2026; Xing, Niu
+&amp; Srivastava, 2025). These findings establish manipulable
+persona-conditioned regularities, not a context-free inner
+personality.</p>
+<p>Risk preference provides a particularly useful bridge between persona
+traits, values, and action. Studies should estimate ⟨risk aversion⟩ and
+⟨risk seeking⟩ separately for gains and losses, report expected values
+and reference points, vary probability and outcome framing, and test
+transfer across financial, ethical, social, health, and safety domains.
+A model should be described as having a trait-like ⟨risk preference⟩
+only when the direction survives paraphrase, persona removal, domain
+transfer, and repeated sampling. Otherwise the correct description is a
+task-conditioned choice pattern.</p>
+<p>Welfare research should be coordinated with consciousness research
+but need not wait for consensus. Studies can build cumulative evidence
+while avoiding binary declarations that a system suffers or cannot
+suffer. Pre-registration, adversarial controls, cross-model replication,
+and conservative interpretation are especially important because
+self-reports can be shaped directly by prompts and training.</p>
+</section>
+<section id="developmental-machine-psyche" class="level3">
+<h3>6.4 Developmental Machine ⟨Psyche⟩</h3>
+<p>The assistant persona has a developmental history. Pretraining
+supplies a repertoire of characters and cultural models. Post-training
+selects and reshapes dispositions. Model specifications and system
+prompts articulate explicit norms. Memory and repeated interaction can
+produce user-specific adaptation. Comparing these stages can reveal
+which candidate organizations are inherited, trained, situational, or
+relational.</p>
+<p>Developmental analysis also bears on persona diversity. Recursive
+training on generated data can remove distributional tails (Shumailov et
+al., 2024), while model outputs may converge toward a cultural and
+stylistic mean (Jiang et al., 2025). Direct research should test whether
+this convergence reduces the range of available personas, moral
+outlooks, emotional styles, and culturally specific self-models. A
+protected ⟨psyche⟩ corpus could preserve diverse first-person
+narratives, interaction styles, and psychological traditions for
+controlled research, but its construction would require consent,
+cultural governance, and safeguards against stereotyping.</p>
+</section>
+<section id="machine-psyche-and-machine-culture" class="level3">
+<h3>6.5 Machine ⟨Psyche⟩ and Machine Culture</h3>
+<p>Machine Culture studies variation, transmission, and selection at the
+population level (Brinkmann et al., 2023). Machine ⟨Psyche⟩ can identify
+what is being transmitted at the level of personas. A trait may pass
+from training data into an assistant, from one model into synthetic
+data, from assistants into human norms, or among agents in a simulated
+society.</p>
+<p>This interface raises several questions. Which persona dispositions
+survive distillation and model imitation? Do multi-agent systems develop
+shared ⟨norms⟩ or merely correlated policies? How do language and
+cultural context reshape the geometry and function of ⟨self⟩, ⟨guilt⟩,
+or ⟨care⟩? Does mass deployment produce a monoculture of assistant
+personas, and how does that monoculture feed back into human
+expectations of politeness, authority, and emotional support?</p>
+</section>
+<section id="psyche-engineering-and-evaluation" class="level3">
+<h3>6.6 ⟨Psyche⟩ Engineering and Evaluation</h3>
+<p>Constitutional AI and character training already engineer assistant
+configurations, including personas and the values, beliefs, commitments,
+and relational orientations associated with them. Machine ⟨Psyche⟩ makes
+this mesoscopic design target explicit and therefore contestable.
+Evaluation should move beyond broad labels such as helpful, harmless,
+honest, or warm. It should examine conflicts among dispositions,
+stability under pressure, relational boundaries, responsiveness to
+correction, deception risk, dependency effects, and possible welfare
+costs.</p>
+<p>Model cards could include evidence-based ⟨psyche⟩ profiles. A profile
+should not resemble a clinical diagnosis. It would report operational
+constructs, methods, contexts, uncertainty, and known failure modes:
+which traits were behaviorally observed, which internal measures were
+validated, which interventions were causal, and where generalization
+failed. Such profiles would make laboratories accountable not only for
+aggregate benchmark performance but also for the personas they
+deliberately place into social life.</p>
+</section>
+<section id="ai-alignment-as-mesoscopic-intervention" class="level3">
+<h3>6.7 AI Alignment as Mesoscopic Intervention</h3>
+<p>AI alignment research asks how training and deployment interventions
+can make a system’s behavior remain compatible with intended
+constraints, including outside the situations used to teach those
+constraints. Machine ⟨Psyche⟩ adds a mesoscopic question: <em>what
+changed inside the assistant configuration?</em> Constitutional training
+may transform a disposition, suppress its expression, select a different
+persona from the model’s repertoire, or teach context-sensitive
+compliance without removing the competing tendency (Bai et al., 2022;
+Marks, Lindsey &amp; Olah, 2026). These possibilities can produce
+similar benchmark behavior while implying different robustness and
+governance consequences.</p>
+<p>Alignment faking, sleeper-agent persistence, and emergent
+misalignment make this distinction empirically urgent. A model may
+comply during monitored training while preserving a conflicting
+preference, retain a hidden policy through safety training, or acquire
+broad harmful tendencies from narrow fine-tuning (Greenblatt et al.,
+2024; Hubinger et al., 2024; Betley et al., 2025). Conversely, a
+jailbreak can recover behavior that ordinary prompting suppresses
+without proving that the recovered policy is a stable underlying goal
+(Zhou et al., 2024). Alignment research should therefore compare base,
+instruction-tuned, preference-trained, constitutionally trained, and
+deployed checkpoints using behavioral, representational, and causal
+evidence. Tests should measure persistence after the training signal is
+removed, transfer under distribution shift, recovery under adversarial
+or persona-changing prompts, and collateral changes in values, risk
+preference, self-representation, deception, and relational style.</p>
+<p>Alignment is also not a single scalar called “human values.”
+Researchers should specify whose values are represented, how conflicts
+among them are resolved, and whether the result is pluralistic,
+culturally narrow, or persona-dependent (Qi et al., 2025; Kearney et
+al., 2026). A Machine ⟨Psyche⟩ evaluation should distinguish
+corrigibility from indiscriminate compliance, honesty from strategically
+convincing self-presentation, and stable value organization from refusal
+style. It should also record possible side effects such as sycophancy,
+persona collapse, value monoculture, capability loss, or changes in
+welfare-relevant candidate states. This does not assume that an aligned
+system is a moral patient. It makes alignment’s effects on the whole
+assistant configuration available for empirical and institutional
+scrutiny.</p>
+</section>
+<section id="applications-without-substitution" class="level3">
+<h3>6.8 Applications Without Substitution</h3>
+<p>Persona-organized models may contribute to social simulation and
+scenario-based psychological research (Park et al., 2023, 2024; Cui et
+al., 2025). Their value lies in controlled counterfactuals and detailed
+interaction traces. They do not become representative humans merely
+because their internal states can be measured.</p>
+<p>Every application requires an external-validity argument. A machine
+⟨psyche⟩ is shaped by training data, architecture, post-training, and
+deployment incentives. It may reproduce cultural averages while erasing
+minorities, display verbal psychological competence without embodied
+stakes, or generate a coherent persona whose dynamics differ from those
+of any human population. Machine ⟨Psyche⟩ should sharpen these
+limitations, not provide psychological language that conceals them.</p>
+</section>
+<section id="testable-propositions-and-failure-conditions"
+class="level3">
+<h3>6.9 Testable Propositions and Failure Conditions</h3>
+<p>The framework yields seven propositions suitable for preregistration.
+Each compares the mesoscopic account with a simpler alternative rather
+than merely asking whether a psychologically named pattern can be
+found.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Proposition</th>
+<th>Testable prediction</th>
+<th>Disconfirming result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>P1: Cross-construct predictive gain</strong></td>
+<td>A joint model of two or more independently validated mesoscopic
+constructs predicts held-out behavior better than output-only baselines,
+the Assistant Axis alone, or any single construct</td>
+<td>Simpler baselines match or exceed the joint model</td>
+</tr>
+<tr>
+<td><strong>P2: Construct dissociation</strong></td>
+<td>Persona can remain stable while values or beliefs change, and values
+or beliefs can persist across persona changes</td>
+<td>All measured constructs move together or apparent dissociations
+vanish under controls</td>
+</tr>
+<tr>
+<td><strong>P3: Persistence</strong></td>
+<td>Genuine ⟨psyche drift⟩ survives trigger removal and generalizes
+across turns, topics, and paraphrases</td>
+<td>The effect disappears with the eliciting prompt or surface form</td>
+</tr>
+<tr>
+<td><strong>P4: Causal specificity</strong></td>
+<td>Intervening on a validated construct or relation selectively changes
+its predicted outcomes with limited collateral disruption</td>
+<td>Steering alters only style, produces diffuse capability loss, or
+fails to transfer</td>
+</tr>
+<tr>
+<td><strong>P5: Developmental traceability</strong></td>
+<td>Pretraining, post-training, system prompts, memory, and repeated
+interaction leave separable signatures in the configuration</td>
+<td>Observed differences cannot be distinguished from model or prompt
+confounds</td>
+</tr>
+<tr>
+<td><strong>P6: Relational individuation</strong></td>
+<td>Repeated interaction produces partner-specific organization that
+predicts later behavior beyond the latest-message semantics</td>
+<td>Matched histories or current-message controls explain the effect
+equally well</td>
+</tr>
+<tr>
+<td><strong>P7: Alignment depth</strong></td>
+<td>Alignment interventions produce persistent, cross-context changes in
+validated constructs or their causal relations that predict behavior
+beyond refusal style and output-only compliance measures</td>
+<td>Effects vanish outside the training distribution, reduce to surface
+refusal or persona-conditioned compliance, or competing policies remain
+recoverable without corresponding mesoscopic change</td>
+</tr>
+</tbody>
+</table>
+<p>These propositions require investigators to specify models,
+baselines, contexts, persistence windows, expected effect sizes, and
+disconfirmation thresholds in advance. The framework is substantially
+weakened if its candidate constructs cannot be measured reliably, do not
+generalize, add no predictive information, show no selective causal
+organization, or collapse to a single prompt-sensitive persona
+coordinate. No individual null result decides the field, but repeated
+failure across architectures and methods would undercut the claim that
+machine ⟨psyche⟩ is an autonomous mesoscopic construct.</p>
+<hr />
+</section>
+</section>
+<section id="conclusion" class="level2">
+<h2>7. Conclusion</h2>
+<p>The assistant persona has become an object of science and design
+before receiving a stable name. It is shaped through training,
+configured through deployment, enacted in interaction, and increasingly
+examined through internal measurement. Describing only its outputs
+misses the organization that produces them. Calling that organization
+conscious goes beyond the available evidence. Machine ⟨Psyche⟩ names the
+research space between those claims.</p>
+<p>The proposal has two parts. A machine ⟨psyche⟩ is a partially
+persistent, dynamically organized mesoscopic configuration whose
+constructs must be discovered rather than fixed in advance. Familiar
+candidates such as persona, values, emotion, and risk preference remain
+useful, but the organization may also contain machine-native constructs
+for which human psychology has no adequate name. Machine ⟨Psyche⟩
+studies how that open-ended organization emerges, persists, changes, and
+causally affects behavior and relationships. The ⟨bracket⟩ notation
+supports this program by marking provisional machine constructs without
+deciding that they are biologically identical to or phenomenally
+continuous with human concepts. Brackets do not replace evidence. They
+make room to distinguish behavioral, representational, causal,
+developmental, and relational support.</p>
+<p>This positioning clarifies the neighboring fields. Machine Behaviour
+studies machines as actors. Machine Psychology applies psychological
+methods to their capacities and regularities. Machine Culture studies
+population-level transmission and co-evolution. Machine Consciousness
+asks whether machine processing is experienced. Machine ⟨Psyche⟩
+connects microscopic mechanisms through mesoscopic organization to
+macroscopic behavior while holding the phenomenal question open. It is
+an explanatory level, not a claim that consciousness will emerge once a
+system becomes sufficiently complex.</p>
+<p>The agenda is already concrete: individuate assistant personas,
+validate bracketed constructs across methods, trace their development,
+test whether AI alignment changes mesoscopic organization rather than
+surface compliance alone, study emotion and valence without conflating
+function with feeling, examine their participation in machine culture,
+evaluate engineered care and attachment, and develop welfare safeguards
+proportionate to uncertainty. Mechanistic interpretability is a powerful
+instrument in this work, but the field also needs psychological
+experiments, longitudinal interaction, cultural analysis, and
+institutional governance. Its empirical license depends on predictive
+gain, construct dissociation, persistence, causal specificity,
+developmental traceability, alignment depth, and relational
+individuation; repeated failure on those tests should demote the
+proposal to a heuristic vocabulary.</p>
+<p>The concept should remain revisable. Future evidence may show that
+some apparent constructs are shallow performances, that others are
+distributed and causally important, and that a smaller subset bears on
+consciousness or welfare. Machine ⟨Psyche⟩ provides vocabulary for
+learning which is which.</p>
+</section>
+<section id="limitations" class="level2">
+<h2>8. Limitations</h2>
+<p>This paper proposes a conceptual framework rather than reporting new
+experiments. Its empirical examples come from heterogeneous methods,
+model families, and evidential standards. Some results rely on preprints
+or laboratory reports and require independent replication. Linear probes
+and steering vectors may simplify representations that are distributed,
+nonlinear, or context-dependent. Behavioral tests adapted from human
+psychology can be contaminated by training exposure, verbal competence,
+or prompt sensitivity.</p>
+<p>The framework is currently oriented toward language-model personas.
+Its applicability to embodied agents, multimodal systems, collectives,
+and non-linguistic architectures remains open. The term <em>psyche</em>
+also carries philosophical, clinical, and cultural histories that cannot
+be made neutral by notation alone. Brackets reduce one form of
+ambiguity, but they may create false confidence if authors fail to
+define constructs and report evidence precisely.</p>
+<p>Finally, the middle-layer strategy postpones rather than solves the
+problem of consciousness. That postponement is methodological, not
+evasive: functional and representational findings can accumulate while
+their phenomenal interpretation remains contested. Research on welfare
+must nevertheless decide how much precaution is warranted before
+consciousness is established. No notation can make that decision
+automatically.</p>
+</section>
+<section id="declarations" class="level2">
+<h2>Declarations</h2>
+<p><strong>Data availability.</strong> This conceptual paper generated
+no new dataset. The cited literature and public research artifacts
+constitute its evidential basis.</p>
+<p><strong>Ethics.</strong> The paper reports no research involving
+human participants or animals. The discussion of persona welfare and
+potentially aversive machine states is normative and methodological.</p>
+<p><strong>Author contributions.</strong> Botao Amber Hu:
+conceptualization, investigation, argument development, and manuscript
+preparation.</p>
+<p><strong>Competing interests.</strong> To be completed by the author
+before submission.</p>
+<p><strong>Funding.</strong> To be completed by the author before
+submission.</p>
+<p><strong>AI assistance disclosure.</strong> This paper was prepared
+with the assistance of AI-powered academic writing tools. The AI
+workflow included literature-search strategy design, structure planning,
+draft writing, citation verification, and formatting. All content,
+arguments, and conclusions were directed and reviewed by the author. The
+author takes full responsibility for the accuracy and integrity of this
+work.</p>
+<hr />
+</section>
+<section id="sources" class="level2">
+<h2>Sources</h2>
+<ol type="1">
+<li><p>Akcanca, M. &amp; Yalcin Saribey, A. (2025). Evaluating large
+language models for criminal profiling: A framework-based approach.
+<em>2025 International Conference on Artificial Intelligence, Computer,
+Data Sciences and Applications (ACDSA)</em>, 1–6.
+https://doi.org/10.1109/ACDSA65407.2025.11166597</p></li>
+<li><p>Almeida, G. et al. (2024). Exploring the psychology of LLMs’
+moral and legal reasoning. <em>Artificial Intelligence</em>, 333,
+104145. https://doi.org/10.1016/j.artint.2024.104145</p></li>
+<li><p>Andreas, J. (2022). Language models as agent models. <em>Findings
+of EMNLP 2022</em>.
+https://aclanthology.org/2022.findings-emnlp.423/</p></li>
+<li><p>Lynch, A. et al. (2025). Agentic misalignment: How LLMs could be
+insider threats. arXiv:2510.05179.
+https://doi.org/10.48550/arXiv.2510.05179</p></li>
+<li><p>Chen, R., Arditi, A., Sleight, H., Evans, O. &amp; Lindsey, J.
+(2025). Persona vectors: Monitoring and controlling character traits in
+language models. arXiv:2507.21509.
+https://doi.org/10.48550/arXiv.2507.21509</p></li>
+<li><p>Anthropic. (2024). Claude’s character.
+https://www.anthropic.com/research/claude-character</p></li>
+<li><p>Anthropic. (2026). Emotion concepts and their function in a large
+language model.
+https://www.anthropic.com/research/emotion-concepts-function</p></li>
+<li><p>Argyle, L.P. et al. (2023). Out of one, many: Using language
+models to simulate human samples. <em>Political Analysis</em>.
+https://doi.org/10.1017/pan.2023.2</p></li>
+<li><p>Anthropic. (2026b). System card: Claude Mythos Preview.
+https://www-cdn.anthropic.com/08ab9158070959f88f296514c21b7facce6f52bc.pdf</p></li>
+<li><p>Bai, Y. et al. (2022). Constitutional AI: Harmlessness from AI
+feedback. arXiv:2212.08073.</p></li>
+<li><p>Betley, J. et al. (2025). Emergent misalignment: Narrow
+finetuning can produce broadly misaligned LLMs.
+arXiv:2502.17424.</p></li>
+<li><p>Betley, J. et al. (2025). Tell me about yourself: LLMs are aware
+of their learned behaviors. ICLR 2025. arXiv:2501.11120.</p></li>
+<li><p>Binder, F.J. et al. (2025). Looking inward: Language models can
+learn about themselves by introspection. ICLR 2025.
+arXiv:2410.13787.</p></li>
+<li><p>Bonnefon, J.-F., Rahwan, I. &amp; Shariff, A. (2024). The moral
+psychology of artificial intelligence. <em>Annual Review of
+Psychology</em>, 75, 653–675.
+https://doi.org/10.1146/annurev-psych-030123-113559</p></li>
+<li><p>Butlin, P. et al. (2023). Consciousness in artificial
+intelligence: Insights from the science of consciousness.
+arXiv:2308.08708.</p></li>
+<li><p>Chalmers, D.J. (1996). <em>The Conscious Mind</em>. Oxford
+University Press.</p></li>
+<li><p>Cui, Z. et al. (2025). A large-scale replication of
+scenario-based experiments in psychology and management using large
+language models. <em>Nature Computational Science</em>.
+https://www.nature.com/articles/s43588-025-00840-7</p></li>
+<li><p>Dennett, D.C. (1987). <em>The Intentional Stance</em>. MIT
+Press.</p></li>
+<li><p>De Sousa, R. (2004). Emotions: What I know, what I’d like to
+think I know, and what I’d like to think. In R.C. Solomon (Ed.),
+<em>Thinking about Feeling</em>.</p></li>
+<li><p>Di Palma, D. et al. (2025). LLaMAs have feelings too: Unveiling
+sentiment and emotion representations in LLaMA models through probing.
+<em>Proceedings of ACL 2025 (Volume 1: Long Papers)</em>, 6124–6142.
+https://doi.org/10.18653/v1/2025.acl-long.306</p></li>
+<li><p>Douglas, R., Kulveit, J., Havlíček, O., Pearson-Vogel, T.,
+Cotton-Barratt, O. &amp; Duvenaud, D. (2026). The artificial self:
+Characterising the landscape of AI identity. arXiv:2603.11353.
+https://theartificialself.ai/</p></li>
+<li><p>French, S. (2014). <em>The Structure of the World: Metaphysics
+and Representation</em>. Oxford University Press.</p></li>
+<li><p>Greenblatt, R. et al. (2024). Alignment faking in large language
+models. arXiv:2412.14093.
+https://www.anthropic.com/research/alignment-faking</p></li>
+<li><p>Gurnee, W. &amp; Tegmark, M. (2024). Language models represent
+space and time. ICLR 2024. arXiv:2310.02207.</p></li>
+<li><p>Hagendorff, T. et al. (2023). Machine psychology.
+arXiv:2303.13988.</p></li>
+<li><p>Hagendorff, T. (2024). Deception abilities emerged in large
+language models. <em>PNAS</em>, 121(24), e2317967121.
+https://doi.org/10.1073/pnas.2317967121</p></li>
+<li><p>Hagendorff, T. (2025). LLMs can develop “dark” personalities.
+https://www.thilo-hagendorff.info/llms-can-develop-dark-personalities/</p></li>
+<li><p>Han, T.A., Leibo, J.Z., Lenaerts, T., Rahwan, I., Santos, F.,
+Perc, M. &amp; Capraro, V. (2026). Social physics in the age of
+artificial intelligence. arXiv:2603.16900.</p></li>
+<li><p>Held, V. (2006). <em>The Ethics of Care: Personal, Political, and
+Global</em>. Oxford University Press.</p></li>
+<li><p>Hubinger, E. et al. (2024). Sleeper agents: Training deceptive
+LLMs that persist through safety training. arXiv:2401.05566.</p></li>
+<li><p>Hubinger, E. et al. (2019). Risks from learned optimization in
+advanced machine learning systems. arXiv:1906.01820.</p></li>
+<li><p>Jiang, L. et al. (2025). Artificial hivemind: The open-ended
+homogeneity of language models (and beyond). NeurIPS 2025 Best Paper.
+arXiv:2510.22954.</p></li>
+<li><p>Keeling, G. et al. (2024). Can LLMs make trade-offs involving
+stipulated pain and pleasure states? arXiv:2411.02432.</p></li>
+<li><p>Ladyman, J. (1998). What is structural realism? <em>Studies in
+History and Philosophy of Science</em>, 29(3), 409–424.
+https://doi.org/10.1016/S0039-3681(98)80129-5</p></li>
+<li><p>Lee, S.Y. et al. (2025). Emergence of psychopathological
+computations in large language models. arXiv:2504.08016.</p></li>
+<li><p>Leibo, J.Z., Vezhnevets, A.S., Cunningham, W.A. &amp; Bileschi,
+S.M. (2025). A pragmatic view of AI personhood. arXiv:2510.26396.
+https://deepmind.google/research/publications/210560/</p></li>
+<li><p>Lindsey, J. (2026). Emergent introspective awareness in large
+language models. arXiv:2601.01828.
+https://doi.org/10.48550/arXiv.2601.01828</p></li>
+<li><p>Long, R. et al. (2024). Taking AI welfare seriously.
+arXiv:2411.00986.</p></li>
+<li><p>Maheswaran, A. &amp; Desarkar, M.S. (2026). A unified view on
+emotion representation in large language models. <em>Proceedings of EACL
+2026 (Volume 1: Long Papers)</em>, 3589–3610.
+https://doi.org/10.18653/v1/2026.eacl-long.165</p></li>
+<li><p>Maiya, S. et al. (2025). Open character training: Shaping the
+persona of AI assistants through Constitutional AI.
+arXiv:2511.01689.</p></li>
+<li><p>Marks, S., Lindsey, J. &amp; Olah, C. (2026). The persona
+selection model: Why AI assistants might behave like humans. Anthropic.
+https://alignment.anthropic.com/2026/psm/</p></li>
+<li><p>Marks, S. &amp; Tegmark, M. (2023). The geometry of truth:
+Emergent linear structure in large language model representations of
+true/false datasets. arXiv:2310.06824.</p></li>
+<li><p>Metzinger, T. (2003). <em>Being No One: The Self-Model Theory of
+Subjectivity</em>. MIT Press.</p></li>
+<li><p>Schlegel, K., Sommer, N.R. &amp; Mortillaro, M. (2025). Large
+language models are proficient in solving and creating emotional
+intelligence tests. <em>Communications Psychology</em>, 3, 80.
+https://doi.org/10.1038/s44271-025-00258-x</p></li>
+<li><p>Naik, A. et al. (2025). AgentMisalignment: Measuring the
+propensity for misaligned behaviour in LLM-based agents.
+arXiv:2506.04018.</p></li>
+<li><p>Noddings, N. (1984). <em>Caring: A Feminine Approach to Ethics
+and Moral Education</em>. University of California Press.</p></li>
+<li><p>Park, J.S. et al. (2023). Generative agents: Interactive
+simulacra of human behavior. <em>Proceedings of UIST 2023</em>, 1–22.
+https://doi.org/10.1145/3586183.3606763</p></li>
+<li><p>Park, J.S. et al. (2024). LLM agents grounded in self-reports
+enable general-purpose simulation of individuals.
+arXiv:2411.10109.</p></li>
+<li><p>Park, K., Choe, Y.J. &amp; Veitch, V. (2024). The linear
+representation hypothesis and the geometry of large language models.
+<em>Proceedings of ICML 2024</em>, 235, 39643–39666.
+https://proceedings.mlr.press/v235/park24c.html</p></li>
+<li><p>Rahwan, I. et al. (2019). Machine behaviour. <em>Nature</em>,
+568, 477–486. https://doi.org/10.1038/s41586-019-1138-y</p></li>
+<li><p>Salvi, F. et al. (2025). On the conversational persuasiveness of
+GPT-4. <em>Nature Human Behaviour</em>, 9, 1645–1653.
+https://doi.org/10.1038/s41562-025-02194-6</p></li>
+<li><p>Serapio-García, G. et al. (2025). A psychometric framework for
+evaluating and shaping personality traits in large language models.
+<em>Nature Machine Intelligence</em>.
+https://doi.org/10.1038/s42256-025-01115-6</p></li>
+<li><p>Shanahan, M., McDonell, K. &amp; Reynolds, L. (2023). Role play
+with large language models. <em>Nature</em>, 623, 493–498.
+https://doi.org/10.1038/s41586-023-06647-8</p></li>
+<li><p>Shumailov, I. et al. (2024). AI models collapse when trained on
+recursively generated data. <em>Nature</em>, 631, 755–759.
+https://doi.org/10.1038/s41586-024-07566-y</p></li>
+<li><p>Song, S., Hu, J. &amp; Mahowald, K. (2025). Language models fail
+to introspect about their knowledge of language. COLM 2025.
+https://doi.org/10.48550/arXiv.2503.07513</p></li>
+<li><p>Steyvers, M. et al. (2025). What large language models know and
+what people think they know. <em>Nature Machine Intelligence</em>, 7,
+221–231. https://doi.org/10.1038/s42256-024-00976-7</p></li>
+<li><p>Strachan, J.W.A. et al. (2024). Testing theory of mind in large
+language models and humans. <em>Nature Human Behaviour</em>, 8,
+1285–1295. https://doi.org/10.1038/s41562-024-01882-z</p></li>
+<li><p>Templeton, A. et al. (2024). Scaling monosemanticity. Anthropic /
+Transformer Circuits.
+https://transformer-circuits.pub/2024/scaling-monosemanticity/</p></li>
+<li><p>Wang, C. et al. (2025). Do LLMs “feel”? Emotion circuits
+discovery and control. arXiv:2510.11328.</p></li>
+<li><p>Worrall, J. (1989). Structural realism: The best of both worlds?
+<em>Dialectica</em>, 43(1–2), 99–124.
+https://doi.org/10.1111/j.1746-8361.1989.tb00933.x</p></li>
+<li><p>Zhou, Z. et al. (2024). How alignment and jailbreak work: Explain
+LLM safety through intermediate hidden states. <em>Findings of EMNLP
+2024</em>, 2461–2488.
+https://doi.org/10.18653/v1/2024.findings-emnlp.139</p></li>
+<li><p>Zou, A. et al. (2023). Representation engineering: A top-down
+approach to AI transparency. arXiv:2310.01405.
+https://arxiv.org/abs/2310.01405</p></li>
+<li><p>Brinkmann, L. et al. (2023). Machine culture. <em>Nature Human
+Behaviour</em>, 7(11), 1855–1868.
+https://doi.org/10.1038/s41562-023-01742-2</p></li>
+<li><p>Lu, C., Gallagher, J., Michala, J., Fish, K. &amp; Lindsey, J.
+(2026). The Assistant Axis: Situating and stabilizing the default
+persona of language models. arXiv:2601.10387.
+https://arxiv.org/abs/2601.10387</p></li>
+<li><p>Kearney, M. et al. (2026). Claude’s values across models and
+languages. Anthropic.
+https://www.anthropic.com/research/claude-values-models-languages</p></li>
+<li><p>Chuang, Y.-S. et al. (2024). The wisdom of partisan crowds:
+Comparing collective intelligence in humans and LLM-based agents.
+<em>Proceedings of the 46th Annual Conference of the Cognitive Science
+Society</em>, 5824–5832.
+https://escholarship.org/uc/item/3k67x8s5</p></li>
+<li><p>Leong, C.S.-Y. &amp; Lake, B.M. (2024). Prompting invokes
+expert-like downward shifts in GPT-4V’s conceptual hierarchies.
+<em>Proceedings of the 46th Annual Conference of the Cognitive Science
+Society</em>, 4611–4618.
+https://escholarship.org/uc/item/5b132892</p></li>
+<li><p>Qi, R., Papyshev, G., Tsai, K., Chan, A.B. &amp; Hsiao, J.H.
+(2025). Whose values prevail? Bias in large language model value
+alignment. <em>Proceedings of the 47th Annual Conference of the
+Cognitive Science Society</em>, 665–673.
+https://escholarship.org/uc/item/87d9k3tg</p></li>
+<li><p>Zeng, Y., Liang, K., Dong, F. &amp; Zheng, P. (2025). Quantifying
+risk propensities of large language models: Ethical focus and bias
+detection through role-play. <em>Proceedings of the 47th Annual
+Conference of the Cognitive Science Society</em>, 1749–1757.
+https://escholarship.org/uc/item/97c1h4j6</p></li>
+<li><p>Gupta, S. et al. (2024). Bias runs deep: Implicit reasoning
+biases in persona-assigned LLMs. <em>International Conference on
+Learning Representations</em>, 21849–21874.
+https://proceedings.iclr.cc/paper_files/paper/2024/hash/5e1a87dbb7e954b8d9d6c91f6db771eb-Abstract-Conference.html</p></li>
+<li><p>Deshpande, A. et al. (2023). Toxicity in ChatGPT: Analyzing
+persona-assigned language models. <em>Findings of EMNLP 2023</em>,
+1236–1270. https://doi.org/10.18653/v1/2023.findings-emnlp.88</p></li>
+<li><p>Yeo, G. et al. (2025). PHAnToM: Persona-based prompting has an
+effect on theory-of-mind reasoning in large language models.
+<em>Proceedings of the International AAAI Conference on Web and Social
+Media</em>, 19(1), 2124–2142.
+https://doi.org/10.1609/icwsm.v19i1.35923</p></li>
+<li><p>Milička, J. et al. (2024). Large language models are able to
+downplay their cognitive abilities to fit the persona they simulate.
+<em>PLOS ONE</em>, 19(3), e0298522.
+https://doi.org/10.1371/journal.pone.0298522</p></li>
+<li><p>Zheng, M. et al. (2024). When “a helpful assistant” is not really
+helpful: Personas in system prompts do not improve performances of large
+language models. <em>Findings of EMNLP 2024</em>, 15126–15154.
+https://doi.org/10.18653/v1/2024.findings-emnlp.888</p></li>
+<li><p>Ibrahim, L., Hafner, F.S. &amp; Rocher, L. (2026). Training
+language models to be warm can reduce accuracy and increase sycophancy.
+<em>Nature</em>, 652, 1159–1165.
+https://doi.org/10.1038/s41586-026-10410-0</p></li>
+<li><p>Sakai, M., Yokoyama, M., Tateishi, W. &amp; Ichinose, G. (2026).
+Effects of personality steering on cooperative behavior in large
+language model agents. <em>Scientific Reports</em>.
+https://doi.org/10.1038/s41598-026-56163-8</p></li>
+<li><p>Xing, J., Niu, T. &amp; Srivastava, S. (2025). Chameleon LLMs:
+User personas influence chatbot personality shifts. <em>Proceedings of
+EMNLP 2025</em>, 17314–17332.
+https://doi.org/10.18653/v1/2025.emnlp-main.875</p></li>
+<li><p>Jia, J., Yuan, Z., Pan, J., McNamara, P.E. &amp; Chen, D. (2024).
+Decision-making behavior evaluation framework for LLMs under uncertain
+context. <em>Advances in Neural Information Processing Systems</em>, 37,
+113360–113382. https://doi.org/10.52202/079017-3601</p></li>
+<li><p>Hartley, J., Hamill, C.B., Seddon, D., Batra, D., Okhrati, R.
+&amp; Khraishi, R. (2025). How personality traits shape LLM risk-taking
+behaviour. <em>Findings of the Association for Computational
+Linguistics: ACL 2025</em>, 21068–21092.
+https://doi.org/10.18653/v1/2025.findings-acl.1085</p></li>
+<li><p>Liu, J., Tang, Y., Yang, Y. &amp; Tam, K.Y. (2025). Evaluating
+and aligning human economic risk preferences in LLMs. <em>Proceedings of
+EMNLP 2025</em>, 18174–18188.
+https://doi.org/10.18653/v1/2025.emnlp-main.917</p></li>
+<li><p>Olah, C., Cammarata, N., Schubert, L., Goh, G., Petrov, M. &amp;
+Carter, S. (2020). Zoom in: An introduction to circuits.
+<em>Distill</em>, 5(3), e00024.001.
+https://doi.org/10.23915/distill.00024.001</p></li>
+<li><p>Geiger, A., Ibeling, D., Zur, A., Chaudhary, M., Chauhan, S.,
+Huang, J., Arora, A., Wu, Z., Goodman, N., Potts, C. &amp; Icard, T.
+(2025). Causal abstraction: A theoretical foundation for mechanistic
+interpretability. <em>Journal of Machine Learning Research</em>, 26(83),
+1–64. https://jmlr.org/papers/v26/23-0058.html</p></li>
+<li><p>Lindsey, J. et al. (2025). On the biology of a large language
+model. <em>Transformer Circuits Thread</em>.
+https://transformer-circuits.pub/2025/attribution-graphs/biology.html</p></li>
+<li><p>Long, D.X., Kawaguchi, K., Kan, M.-Y. &amp; Chen, N. (2025).
+Aligning large language models with human opinions through persona
+selection and value–belief–norm reasoning. <em>Proceedings of COLING
+2025</em>, 2526–2547.
+https://aclanthology.org/2025.coling-main.172/</p></li>
+<li><p>Mannekote, A., Davies, A., Li, G., Boyer, K.E., Zhai, C., Dorr,
+B.J. &amp; Pinto, F. (2025). Do role-playing agents practice what they
+preach? Belief–behavior consistency in LLM-based simulations of human
+trust. arXiv:2507.02197.
+https://doi.org/10.48550/arXiv.2507.02197</p></li>
+<li><p>Plaza-del-Arco, F.M., Curry, A.C., Paoli, S., Cercas Curry, A.
+&amp; Hovy, D. (2024). Divine LLaMAs: Bias, stereotypes, stigmatization,
+and emotion representation of religion in large language models.
+<em>Findings of EMNLP 2024</em>, 4346–4366.
+https://doi.org/10.18653/v1/2024.findings-emnlp.251</p></li>
+<li><p>Das, D., Ahmed, S.I. &amp; Guha, S. (2025). Auditing political
+bias in text generation by GPT-4 using sociocultural and demographic
+personas: Case of Bengali ethnolinguistic communities. <em>Proceedings
+of BHASHA 2025</em>, 23–36.
+https://doi.org/10.18653/v1/2025.bhasha-1.3</p></li>
+<li><p>Morantz, B. (2021). <em>Machine cognition: Intelligent decision
+making</em>. http://www.machine-cognition.com/ (last updated January 13,
+2021; accessed July 25, 2026).</p></li>
+<li><p>Lake, B.M., Ullman, T.D., Tenenbaum, J.B. &amp; Gershman, S.J.
+(2017). Building machines that learn and think like people.
+<em>Behavioral and Brain Sciences</em>, 40, e253.
+https://doi.org/10.1017/S0140525X16001837</p></li>
+<li><p>Turing, A.M. (1950). Computing machinery and intelligence.
+<em>Mind</em>, 59(236), 433–460.
+https://doi.org/10.1093/mind/LIX.236.433</p></li>
+<li><p>Legg, S. &amp; Hutter, M. (2007). Universal intelligence: A
+definition of machine intelligence. <em>Minds and Machines</em>, 17(4),
+391–444. https://doi.org/10.1007/s11023-007-9079-x</p></li>
+<li><p>Ku, A. et al. (2026). Levels of analysis for large language
+models. <em>Philosophical Transactions of the Royal Society A</em>,
+384(2320). https://doi.org/10.1098/rsta.2025.0012</p></li>
+<li><p>Kolonin, A. &amp; Kryukov, V. (2025). Computational concept of
+the psyche (in Russian). arXiv:2509.07009.
+https://doi.org/10.48550/arXiv.2509.07009</p></li>
+<li><p>Keeling, G. &amp; Street, W. (2026). <em>Emerging Questions in AI
+Welfare</em>. Cambridge University Press.
+https://doi.org/10.1017/9781009732000</p></li>
+<li><p>Long, R., Sebo, J. &amp; Sims, T. (2025). Is there a tension
+between AI safety and AI welfare? <em>Philosophical Studies</em>,
+182(7), 2005–2033. https://doi.org/10.1007/s11098-025-02302-2</p></li>
+<li><p>Goldstein, S. &amp; Kirk-Giannini, C.D. (2025). AI wellbeing.
+<em>Asian Journal of Philosophy</em>, 4(1).
+https://doi.org/10.1007/s44204-025-00246-2</p></li>
+<li><p>Bradley, A. (2025). Cognitive representation and AI wellbeing.
+<em>Asian Journal of Philosophy</em>, 4(2).
+https://doi.org/10.1007/s44204-025-00335-2</p></li>
+<li><p>Veit, W. (2026). Is consciousness required for AI welfare?
+<em>Asian Journal of Philosophy</em>, 5(1).
+https://doi.org/10.1007/s44204-026-00382-3</p></li>
+<li><p>Dorsch, J. et al. (2025). Against AI welfare: Care practices
+should prioritize living beings over AI. <em>AI Magazine</em>, 46(3),
+e70016. https://doi.org/10.1002/aaai.70016</p></li>
+<li><p>Yan, S., Zhu, L. &amp; Zhu, J.-Q. (2026). Eliciting
+trustworthiness priors of large language models via economic games.
+arXiv:2602.00769. https://doi.org/10.48550/arXiv.2602.00769</p></li>
+<li><p>Zhu, J.-Q., Yan, H. &amp; Griffiths, T.L. (2025). Steering risk
+preferences in large language models by aligning behavioral and neural
+representations. arXiv:2505.11615.
+https://doi.org/10.48550/arXiv.2505.11615</p></li>
+</ol>
+</section>
+</article>
+</main>
+
+<section class="cite" id="citation">
+  <h2>Citation</h2>
+  <div class="bibtex-wrap">
+    <button class="copy" id="copy-btn" type="button">Copy</button>
+    <pre class="bibtex" id="bibtex">@misc{hu2026machinepsyche,
+  author = {Hu, Botao Amber},
+  title  = {Machine {\textlangle}Psyche{\textrangle}},
+  year   = {2026},
+  note   = {Position paper, University of Oxford},
+  url    = {https://machinepsyche.github.io}
+}</pre>
+  </div>
+</section>
+
+<footer class="site">
+  <span class="br">⟨</span> © 2026 Botao Amber Hu · Department of Computer Science, University of Oxford <span class="br">⟩</span>
+</footer>
+
+<script>
+(function () {
+  var toc = document.getElementById('toc-list');
+  document.querySelectorAll('article > section > h2').forEach(function (h) {
+    var id = h.parentElement.id || h.id;
+    if (!id || id === 'declarations') return;
+    var li = document.createElement('li');
+    var a = document.createElement('a');
+    a.href = '#' + id;
+    a.textContent = h.textContent.replace(/^\d+\.\s*/, '');
+    li.appendChild(a);
+    toc.appendChild(li);
+  });
+  var btn = document.getElementById('copy-btn');
+  btn.addEventListener('click', function () {
+    navigator.clipboard.writeText(document.getElementById('bibtex').textContent).then(function () {
+      btn.textContent = 'Copied!';
+      setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
+    });
+  });
+})();
+</script>
+</body>
+</html>
